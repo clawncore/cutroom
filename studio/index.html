@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cutroom • Reel studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101113;color:#f1f1f4;font:14px/1.5 "Segoe UI",Arial,sans-serif}header,main{max-width:1300px;margin:auto;padding:0 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:80px;border-bottom:1px solid #303135}strong{font-size:22px;letter-spacing:-1px}strong i{display:inline-block;background:#c8fa75;width:10px;height:21px;transform:skew(-24deg);margin-right:3px}strong i+i{margin-right:12px}small,.muted,label,summary{color:#acafb8;font-size:13px}h1{font-size:34px;letter-spacing:-1.4px;margin:24px 0 18px}h2{font-size:16px;margin:0 0 14px}button,.btn,select,input,textarea{background:#292b30;color:white;border:1px solid #3b3d44;border-radius:9px;padding:10px 12px;font:inherit;max-width:100%;min-width:0}button,.btn,summary,select{cursor:pointer}button:hover,.btn:hover{border-color:#c8fa75}button:disabled{opacity:.5;cursor:wait}input,textarea,select{width:100%;margin-top:5px;background:#121316}input[type=checkbox]{accent-color:#bafa56;width:17px;height:17px;vertical-align:middle;margin:0 7px 0 0}label{display:block}main{padding-bottom:50px}.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);gap:22px}.panel{background:#1a1b1f;border:1px solid #303137;border-radius:16px;padding:20px;min-width:0;margin-bottom:18px}video{width:100%;height:clamp(290px,44vh,530px);background:#08080a;display:block;border-radius:10px;object-fit:contain}#info{margin:12px 0;overflow-wrap:anywhere}.tag{color:#c8fa75;font-size:12px;letter-spacing:1px}.styles,.two,.three{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.three{grid-template-columns:repeat(3,1fr)}.styles button{padding:6px;background:#222328}.styles b{display:block;border-radius:5px;font:italic 32px Georgia;padding:15px 0;background:radial-gradient(white,#ddd);color:#214eae;margin-bottom:4px}.styles button+button b{background:#0e0f11;color:#caff60}.styles .active{border-color:#c8fa75}#go,.primary{background:#c8fa75;color:#15200b;font-weight:650;border:0}#go{width:100%;padding:14px;font-size:15px}details{border-top:1px solid #34363b;margin:15px 0;padding-top:13px}details label{margin-top:10px}#status{color:#c8fa75;overflow-wrap:anywhere;white-space:pre-wrap}#outputs .row{padding:10px 0;border-top:1px solid #353639}a{color:#c8fa75;text-decoration:none}#projects{width:45%;margin:0}textarea{resize:vertical}#error{color:#ffac98;overflow-wrap:anywhere}#drop{border:1px dashed #52545b;text-align:center;padding:10px;cursor:pointer;margin-top:14px;border-radius:8px}#drop:hover{color:white}summary{color:#e1e3e7}#key[hidden],[hidden]{display:none!important}@media(max-width:800px){.grid{grid-template-columns:1fr}header small{display:none}h1{font-size:25px}.panel{padding:14px}}
+#sounds section{border-top:1px solid #393a40;padding:10px 0}#sounds button{padding:4px 7px}#sounds input[type=range]{padding:0;accent-color:#c8fa75}#sounds h3{color:#c8fa75;font-size:14px}
+header{height:62px}h1{font-size:24px;margin:14px 0}main,header{max-width:1460px;padding-left:3%;padding-right:3%}
+.grid{grid-template-columns:minmax(0,1.45fr) minmax(380px,1fr);gap:16px}
+#sidebar{padding:14px;position:sticky;top:8px}nav{display:flex;background:#101114;border-radius:10px;padding:4px;gap:4px;margin-bottom:12px}
+nav button{flex:1;background:none;border:0;color:#aeb1ba;font-weight:600}nav .picked{background:#34373e;color:white}
+[data-page]{max-height:calc(100vh - 310px);overflow:auto;padding:0 6px 6px;min-height:260px;scrollbar-color:#444850 transparent}
+#lines{position:relative;overflow:auto;max-height:clamp(210px,36vh,520px);margin:10px 0;scrollbar-color:#4b5059 transparent}
+article{padding:10px;border:1px solid #373940;background:#23252a;border-radius:11px;margin-bottom:8px}article.now{border-color:#c8fa75;background:#282f24}
+article .row{gap:6px}article input,article button,article select{margin:0;padding:6px 8px;font-size:13px}article input{margin-top:6px}article input[type=number]{width:28%;margin:0;font-variant-numeric:tabular-nums}
+article textarea{border:0;padding:5px 2px;background:transparent;line-height:1.5;font-size:16px}article .jump{border:none;color:#ccfa88;background:none}
+#captiontools{display:flex;gap:12px;align-items:center;margin:6px 0 10px}#captiontools button{flex:1}#switches{margin:10px 0}
+#stage{position:relative;aspect-ratio:9/16;height:clamp(318px,59vh,810px);max-width:100%;margin:auto;container-type:inline-size;background:black;border-radius:10px;overflow:hidden}
+#stage video{height:100%;width:100%}#liveLine{position:absolute;left:5%;right:5%;top:65%;text-align:center;font:700 7.4cqw/1.2 Arial;color:white;text-shadow:0 2px 3px #000,1px 0 2px #000,-1px 0 2px #000;pointer-events:none;overflow-wrap:anywhere}
+#formatInfo{display:block;text-align:center;margin-top:8px}#go{margin-top:12px}#editState{font-size:12px;color:#cff597}#saveLines[disabled]{cursor:default}
+#sidebar p{margin:6px 0}#sidebar .two:empty{display:none}#trans{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}#sidebar{position:static;grid-row:2}[data-page]{max-height:none}#stage{height:min(45vh,130vw)}#sidebar nav button{padding:10px 4px}.grid>section:first-child{display:contents}.grid>section:first-child .panel{margin:0}}
+
+@media(min-width:465px) and (max-width:800px){
+header{height:48px}main,header{padding:0 8px}header strong{font-size:17px}h1{font-size:19px;margin:9px 0}.grid{grid-template-columns: minmax(0,.82fr) minmax(262px,1.18fr);gap:7px}
+.grid>section:first-child .panel:first-child{grid-row:1;grid-column:1;position:sticky;top:4px;align-self:start;padding:6px}
+.grid>section:first-child .panel:nth-child(2){grid-column:1/-1;grid-row:2}
+#sidebar{grid-column:2;grid-row:1;padding:6px;min-width:0}
+#stage{width:100%;height:auto;aspect-ratio:9/16}#sidebar nav{gap:0;padding:2px;margin-bottom:5px}#sidebar nav button{font-size:11px;padding:8px 2px}
+#sidebar button,#sidebar input,#sidebar select,#sidebar small,#sidebar label,#sidebar a,#sidebar p,#sidebar summary,#original,#formatInfo,#status,#duration,#title{font-size:11px}#sidebar button,#sidebar input,#sidebar select,#original{padding:6px}#title{overflow-wrap:anywhere;max-width:55%}
+#sidebar .row,#sidebar .two,#sidebar .three{gap:4px}#sidebar article{padding:6px}#sidebar article textarea{font-size:14px}#lines{max-height:40vh;min-height:154px;margin:6px 0}
+#captiontools{margin:4px 0;gap:4px}#captiontools button{font-size:11px}#sidebar [data-page]{padding:0 2px;max-height:calc(100vh - 229px);min-height:218px}
+#sidebar #go{padding:10px;font-size:13px;margin-top:7px}#info{margin:4px 0}#drop,#capInfo{display:none}#sidebar #sounds{grid-template-columns:repeat(2,1fr)}
+}
+
+#storyView{position:absolute;top:48%;left:13%;width:74%;pointer-events:none}#storyView svg{display:block;width:100%;height:auto}
+#timeline{background:#17181c;border:1px solid #33363b;border-radius:14px;padding:10px 14px;margin-bottom:14px}
+#track{display:block;width:100%;height:110px;touch-action:none;cursor:crosshair}#needle{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}#needle:before{content:'';display:block;border-top:8px solid white;border-left:5px solid transparent;border-right:5px solid transparent;transform:translateX(-4px)}
+#timeline button{font-size:12px;padding:6px 10px}#timeline .row{gap:6px;flex-wrap:wrap}#timeline button:disabled{cursor:default}#nowTime{font:14px monospace;color:#c8fa75}#storyInputs label{margin-top:14px}#storyInputs img{margin-top:5px}
+@media(min-width:801px){#stage{height:clamp(300px,49vh,680px)}}
+@media(max-width:800px){#timeline{padding:6px}#track{height:75px}#timeline small{font-size:11px}#timeline button{padding:5px 7px;font-size:11px}#stage{max-height:51vh}}
+
+#workspace{padding:12px}
+#monitor>.row{margin-bottom:6px!important}
+#timeline{margin:10px 0 0;background:#111216;padding:8px 10px;border-radius:10px}
+#track{height:clamp(72px,11vh,106px);cursor:crosshair}
+#timeline .row:last-child{justify-content:flex-start}
+#timeline .row:last-child small{margin-left:auto}
+#stage{height:clamp(215px,calc(100dvh - 395px),680px);width:auto;max-width:100%;aspect-ratio:9/16}
+@media(max-width:800px){
+ #workspace{padding:8px}
+ #timeline{padding:6px;margin:0}
+ #timeline .row:last-child small{display:none}
+ #timeline .row:last-child{justify-content:space-between;gap:3px}
+ #track{height:68px}
+ #timeline button{font-size:11px;padding:6px}
+ #stage{height:clamp(185px,calc(100dvh - 307px),420px)}
+}
+@media(min-width:465px) and (max-width:800px){
+ .grid>section:first-child #workspace{display:contents}
+ #monitor{grid-column:1;grid-row:1;align-self:stretch;background:#1a1b1f;padding:6px;border-radius:12px}
+ #timeline{grid-column:1/-1;grid-row:2}
+ .grid>section:first-child .panel:nth-child(2){grid-row:auto}
+ #workspace>*:not(#monitor):not(#timeline){grid-column:1/-1}
+ #sidebar [data-page]{max-height:clamp(174px,calc(100dvh - 372px),455px);min-height:0}
+ #lines{max-height:clamp(85px,calc(100dvh - 527px),265px);min-height:0}
+ #sidebar>p{display:none}
+ #stage{height:auto;width:100%;max-width:calc((100dvh - 298px)*.5625);max-height:none}
+ #sidebar{align-self:stretch!important}
+ #timeline .row:last-child small{display:block;margin:0}
+}
+@media(max-width:464px){#timeline{margin-top:8px}#timeline button{font-size:10px;padding:5px 4px}#inOut{display:none}}
+</style>
+<header><strong><i></i><i></i>Cutroom</strong><a class="btn" style="color:white;text-decoration:none" href="/director">Open Director ↗</a><label class="btn primary">＋ Import video<input type=file accept="video/mp4,video/quicktime,video/webm" hidden id=upload></label></header>
+<main><div class=row><h1>Reel studio</h1><select id=projects aria-label="Project"></select></div>
+
+<div class=grid><section><div class=panel id=workspace><div id=monitor><div class=row style="margin-bottom:14px"><span id=title class=tag>SOURCE</span><button id=original>View source</button></div>
+<div id=stage><video id=player controls playsinline></video><div id=storyView hidden></div><div hidden id=liveLine></div></div></div><div id=timeline><div class=row><span id=nowTime>0:00.00</span><small id=inOut></small><small id=selTime>Drag to select a range</small></div><div style="position:relative;overflow:hidden;margin:6px 0"><canvas id=track aria-label="Source timeline, drag a range to cut or trim"></canvas><div id=needle></div></div><div class=row><button id=trimClip disabled>Keep range</button><button id=cutClip disabled>Cut range</button><button id=undoCut disabled>Undo</button><button id=redoCut disabled>Redo</button><button id=resetCut>Reset cuts</button><small>Audio · Captions · Scenes</small></div></div><small id=formatInfo></small><div class=row id=info><span id=status>Connecting…</span><small id=duration></small></div><div id=error></div><button hidden id=retry>Retry analysis</button>
+<label id=drop for=upload>Drop footage here or browse files</label>
+<section style="margin:18px 0"><div class=row><button class=primary id=generate>Generate English captions</button><a id=downloadText hidden download="transcript.srt">Save SRT ↓</a></div><p class=muted id=capInfo></p></section>
+<details id=trans><summary>Review transcript &amp; timing</summary><small>Correct words in place. Keep the word count to preserve timing. Changes save on render.</small><textarea id=text rows=7></textarea><button id=timed>Edit as timed subtitles</button></details></div>
+<div class=panel><h2>Exports</h2><div id=outputs></div></div></section>
+<section id=sidebar class=panel style="align-self:start">
+<nav><button data-pane=captions>Captions</button><button data-pane=style>Style</button><button data-pane=icons>Graphics</button><button data-pane=edit>Edit</button></nav>
+<div data-page=captions>
+<div id=captiontools></div>
+<div class=row><input type=search id=findLine placeholder="Find a caption"><button id=addLine style="white-space:nowrap">＋ Line</button></div>
+<div id=lines></div><div class=row><span id=editState></span><button id=saveLines>Save edits</button></div>
+<div id=lineslot></div></div>
+<div data-page=style hidden><h2>Caption style</h2><div id=switches></div><div id=styleslot></div><p class=muted>Focus uses these motion presets. Other editing styles use their own captions.</p><h2>Editing style</h2><div class=styles><button class=active id=focus style="grid-column:1/-1"><b style="background:#121317;color:#ffe851;font:bold 25px Arial">THE HOOK</b>Focus · fast cut</button><button id=punch><b style="background:#141316;color:#e4ff43;font:bold 24px Arial;padding:20px">BOOM!</b>Punch</button><button id=pulse><b style="color:#74efff;font:bold 24px Arial;padding:20px">MOVE</b>Pulse</button><button id=editorial><b>Idea.</b>Editorial</button><button id=noir><b>Idea.</b>Noir</button></div>
+</div><div data-page=icons hidden><h2>Speech-triggered icons</h2><div id=iconSwitch></div><details open><summary>Animated scenes</summary><label><input type=checkbox id=storiesOn checked>Match phrases across captions</label><small>These animations take priority over icons. Edit the trigger phrases below.</small><div id=storyInputs></div></details>
+<div class=two><label>Template<select id=theme><option>Halo</option><option>Ink</option><option>Paper</option><option>Classic</option></select></label><label>Position<select id=side><option value=alternate>Alternate</option><option value=left>Left</option><option value=right>Right</option></select></label></div>
+<p class=muted>Choose an icon and add matching words or phrases separated by commas. Rules apply on export to generated or imported captions. Classic uses the original graphics.</p>
+<div class=row><button id=addRule>＋ Add trigger</button><button id=restoreArt>Reset rules</button></div><div id=iconRows style="margin-top:12px"></div></div>
+<div data-page=edit hidden><h2>Framing &amp; timing</h2><div id=opening><label><input type=checkbox checked id=intro>Opening hook · first 2 seconds</label><input id=headline maxlength=68 placeholder="Your question | second line" aria-label="Opening hook"><small>Use | for a line break. Blank uses a matching transcript question when available.</small></div><p><label><input type=checkbox checked id=trim>Shorten quiet pauses · keep breath room</label></p><div class=three><label>Reels<input type=number id=count min=1 max=20 value=1></label><label>Max sec<input type=number min=0.5 step=0.04 max=120 id=seconds value=15></label><label>Start sec<input type=number min=0 step=.1 id=start value=0></label></div>
+<div class=two><label>Framing<select id=fit><option value=auto selected>Auto · protect portrait</option><option value=contain>Keep full shot</option><option value=cover>Center crop</option></select></label><label>Vertical output<select id=quality><option value=low>540p draft</option><option value=hd>1080p final</option></select></label></div>
+<div class=two><label><input type=checkbox checked id=captions>Captions</label><label><input type=checkbox checked id=graphics>Graphics on export</label></div>
+<div id=capStyle><div class=two><label>Caption motion<select id=motion><option value=follow>Follow each word</option><option value=solo>Single word pop</option><option value=plain>Clean phrases</option><option value=emphasis>Keyword emphasis</option></select></label><label>Follow / pop color<input type=color id=tint value="#ffe851" style="height:42px;padding:4px"></label></div><div id=sample style="background:#101114;padding:19px 6px;text-align:center;border-radius:10px;font:bold 21px Arial"></div></div>
+<details id=scriptBox><summary>Manual caption override</summary><small>Paste timed SRT for precise cues or a full script for approximate timing across the whole video. Leave blank to use existing saved words. Manual text overrides generated captions. Clear it to use the saved transcript.</small><textarea id=manual rows=5 placeholder="Paste your script or subtitles"></textarea><input id=srt type=file accept=".srt,.txt"></details>
+<label><input id=auto type=checkbox checked>Automatic sound effects · 16 offline sounds</label><details><summary>Music &amp; sound effects</summary><small>Choose audio you have rights to use. Music loops quietly under speech. A custom effect replaces the default pack.</small><details><summary>Map sounds individually</summary><p class=muted>Preview, switch off or adjust each sound. Enter individual words separated by commas. Opening, graphic and zoom cues also fire automatically. Changes save on this browser.</p><div id=sounds></div><button id=resetSounds>Restore sound defaults</button></details><label>Music bed<input id=music type=file accept="audio/*"></label><label>Card sound<input id=effect type=file accept="audio/*"></label></details>
+</div><button id=go disabled>Generate reels　→</button><p class=muted>MP4 · 9:16 · 25 fps　 /　 Local editing · optional offline speech recognition</p></section></div></main>
+<script>
+const $=id=>document.getElementById(id),base='/media/',val=id=>$(id).value;
+let version=null,id='',style='Focus',last='',busy=false;
+async function api(url,body,headers={}){
+ const r=await fetch('/'+url,body===undefined?{}:{method:'POST',headers:{'x-studio':'1',...headers},body});
+ if(!r.ok)throw Error(await r.text());return r.json()
+}
+function fail(e){$('error').textContent=e.message;$('go').disabled=false;busy=false}
+function watch(file='source.mp4'){sourceMode=file==='source.mp4';$('liveLine').hidden=true;$('player').src=base+id+'/'+file;$('title').textContent=file==='source.mp4'?'SOURCE':'EXPORT • '+file}
+async function refresh(){
+ const current=id,j=await api('job/'+id);if(current!==id)return;
+ $('status').textContent=j.status;$('duration').textContent=j.duration?j.duration.toFixed(1)+' s':'';
+ $('go').disabled=!!j.busy||!j.words;$('retry').hidden=!!j.words||j.busy;$('error').textContent=j.error||'';
+ $('generate').disabled=!!j.busy||!j.audio;
+ $('capInfo').textContent=j.words?.length?j.words.length+' timed words · saved locally':'Whisper runs on this PC. No API key needed.';
+ $('downloadText').hidden=!j.words?.length;$('downloadText').href='/transcript/'+id;
+ if((!last||version!==(j.captionVersion||0))&&j.words){beginLines(j);version=j.captionVersion||0;$('text').value=j.words.map(w=>w.text).join(' ');$('captions').checked=j.words.length>0;$('trans').hidden=!j.words.length;$('scriptBox').open=false;last=id}
+ const out=$('outputs');out.replaceChildren();
+ if(!j.outputs.length)out.textContent='Finished reels will appear here.';
+ for(let o of j.outputs){
+ const row=document.createElement('div'),btn=document.createElement('button'),a=document.createElement('a');
+ row.className='row';btn.textContent='▶ '+(o.style||'')+' '+o.start.toFixed(1)+' – '+o.end.toFixed(1)+' s · '+(o.hd?'1080p':'540p')+(o.removed?' · −'+o.removed.toFixed(2)+'s':'');btn.onclick=()=>watch(o.file);
+ a.href=base+id+'/'+o.file;a.download=o.file;a.textContent='Save MP4 ↓';row.append(btn,a);if(o.sidecar){const sub=document.createElement('a');sub.href='/sub/'+id+'/'+o.sidecar;sub.download=o.sidecar;sub.textContent='SRT ↓';row.append(sub)}out.append(row)}
+ if(j.busy)setTimeout(()=>{if(id===current)refresh().catch(fail)},1700)
+}
+async function load(next){
+ const list=await api('list');$('projects').replaceChildren(...list.reverse().map(j=>new Option(j.name,j.id)));
+ id=next||list[0]?.id;if(!id)return;$('projects').value=id;last='';$('manual').value='';$('srt').value='';$('headline').value='';$('text').value='';$('start').value=0;watch();await refresh()
+}
+async function upload(file){if(!file)return;if(changed)await saveLines();$('go').disabled=true;$('status').textContent='Importing…';const j=await api('upload',file,{'x-name':encodeURIComponent(file.name)});await load(j.id)}
+$('upload').onchange=e=>upload(e.target.files[0]).catch(fail);
+document.ondragover=e=>e.preventDefault();document.ondrop=e=>{e.preventDefault();upload(e.dataTransfer.files[0]).catch(fail)};
+$('original').onclick=()=>watch();$('projects').onchange=async e=>{const next=e.target.value;try{if(changed)await saveLines();await load(next)}catch(err){$('projects').value=id;fail(err)}};
+$('srt').onchange=async()=>{const f=$('srt').files[0];if(f){$('manual').value=await f.text();$('captions').checked=true}};
+$('manual').oninput=()=>{$('captions').checked=!!val('manual').trim()||!!val('text')};
+for(let k of ['focus','punch','pulse','editorial','noir'])$(k).onclick=()=>{$('capStyle').hidden=$('opening').hidden=k!=='focus';style=k[0].toUpperCase()+k.slice(1);for(let s of ['focus','punch','pulse','editorial','noir'])$(s).classList.toggle('active',s===k)};
+$('generate').onclick=async()=>{try{
+ if((val('text')||val('manual'))&&!confirm('Regenerate from audio? This replaces the displayed transcript and clears manual overrides. Previous saved words are backed up.'))return;
+ $('generate').disabled=true;await api('transcribe/'+id,'');$('manual').value='';$('srt').value='';last='';await refresh()
+ }catch(e){fail(e);$('generate').disabled=false}};
+$('timed').onclick=async()=>{try{
+ const res=await fetch('/transcript/'+id);if(!res.ok)throw Error('Cannot load subtitles');
+ const tokens=val('text').trim().split(/\s+/);let n=0;
+ $('manual').value=(await res.text()).split('\n').map((x,i)=>i%4!==2?x:x.split(/\s+/).map(w=>tokens[n++]||w).join(' ')).join('\n');
+ $('scriptBox').open=true;$('manual').focus();$('captions').checked=true
+ }catch(e){fail(e)}};
+function demo(){const m=val('motion'),p=['Start','your','draft'],i=Math.floor(Date.now()/490)%3;
+ $('sample').replaceChildren();for(let j=0;j<3;j++){if(m==='solo'&&i!==j)continue;const span=document.createElement('span');span.textContent=m==='solo'?p[j].toUpperCase():p[j]+' ';span.style.color=(m==='emphasis'&&j===2)?'#ffe851':(m==='follow'||m==='solo')&&i===j?val('tint'):'white';$('sample').append(span)}}
+demo();setInterval(demo,490);
+$('retry').onclick=()=>api('retry/'+id,'').then(refresh).catch(fail);
+$('go').onclick=async()=>{try{
+ const project=id;if(changed)await saveLines();
+ $('go').disabled=true;$('status').textContent='Preparing…';
+ const music=$('music').files[0],effect=$('effect').files[0];
+ const body=JSON.stringify({cuts,exact,stories:$('storiesOn').checked,storyRules,theme:val('theme'),side:val('side'),rules:iconRules,captionStyle:val('motion'),captionColor:val('tint'),settings,auto:$('auto').checked,count:+val('count'),seconds:+val('seconds'),start:+val('start'),fit:val('fit'),style,hd:val('quality')==='hd',graphics:$('graphics').checked,captions:$('captions').checked,manual:val('manual'),trim:$('trim').checked,intro:$('intro').checked,title:val('headline'),music:!!music,sfx:!!effect,text:val('text').trim().split(/\s+/).filter(Boolean)});
+ if(music)await api('music/'+project,music);if(effect)await api('effect/'+project,effect);
+ await api('render/'+project,body);await refresh()
+ }catch(e){fail(e)}};
+let settings=JSON.parse(localStorage.getItem('cutroom.sfx')||'{}'),preview;
+async function buildSounds(){
+const bank=await api('bank');$('sounds').replaceChildren();
+for(const [i,r] of bank.entries()){
+if(i===0||i===8){const title=document.createElement('h3');title.textContent=i?'Everyday effects':'Viral reactions';$('sounds').append(title)}
+const section=document.createElement('section'),x=settings[r.id]??={level:r.level,words:r.words,on:true};
+section.innerHTML='<div class=row><label><input type=checkbox>'+r.name+'</label><button>▶ Listen</button></div><div class=row><small>'+r.label+'</small><small></small></div><input aria-label="Volume" type=range min=0 max=100><input aria-label="Trigger words">';
+const [on,level,words]=section.querySelectorAll('input'),meter=section.querySelectorAll('small')[1];on.checked=x.on;level.value=x.level;words.value=x.words;meter.textContent=x.level+'%';
+section.oninput=()=>{x.level=+level.value;x.on=on.checked;x.words=words.value;meter.textContent=x.level+'%';localStorage.setItem('cutroom.sfx',JSON.stringify(settings))};
+section.querySelector('button').onclick=()=>{preview?.pause();preview=new Audio('/sound/'+r.id);preview.volume=x.level/100;preview.play().catch(fail)};
+$('sounds').append(section)
+}}
+$('resetSounds').onclick=()=>{settings={};localStorage.removeItem('cutroom.sfx');buildSounds().catch(fail)};
+buildSounds().catch(fail)
+</script><script src="/panel"></script><script src="/stories"></script><script src="/timeline"></script><script>load().catch(fail)</script></html>

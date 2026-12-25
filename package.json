@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0",
+    "@fontsource/anton": "^5.3.1",
+    "@remotion/cli": "^4.0.551",
+    "@resvg/resvg-js": "^2.6.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  }
+}

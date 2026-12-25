@@ -1,0 +1,1 @@
+module.exports={id:'fixture',duration:32,words:'How do you learn a new skill? Start with a small step. Write a first draft. Ask your team for feedback. Repeat the process. Track your progress. What changed?'.split(' ').map((text,i)=>({text,a:i,b:i+.8}))};

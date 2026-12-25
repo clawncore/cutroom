@@ -1,0 +1,293 @@
+<!doctype html><meta charset=utf-8><title>Cutroom • Director</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101013;color:#f8f6f4;font:14px/1.45 "Segoe UI",sans-serif}header,footer,.row{display:flex;align-items:center;gap:10px}header,footer{padding:12px 3%;flex-wrap:wrap}header{border-bottom:1px solid #303036}b{font-size:17px}em{color:#c8fa75;font-style:normal}button,select,input,a,label{padding:8px 11px;border:1px solid #39393e;background:#222227;border-radius:8px;color:white;font:inherit;cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#c8fa75}button:disabled{opacity:.5}.hot{background:#c8fa75;border-color:#c8fa75;font-weight:600}main{display:grid;grid-template-columns:19% 36% 1fr;gap:14px;height:calc(100vh - 248px);min-height:510px;max-width:1150px;margin:14px auto;padding:0 16px}section,aside,article{min-height:0;background:#19191d;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}aside,#notes{overflow:auto;scrollbar-width:thin}aside button,#notes button{display:block;text-align:left;width:100%;margin-bottom:6px}aside button{padding:5px}aside img{display:block;width:100%;height:88px;object-fit:contain;background:#0b0b0d}small,#status{color:#bdbcc5}#notes{flex:1}.sel{outline:2px solid #c8fa75;outline-offset:-2px}#raw{width:100%;height:24%;background:black}article{border:1px solid #567e31;background:#111114}#stage{position:relative;min-height:0;aspect-ratio:9/16;height:100%;max-width:100%;margin:auto;overflow:hidden;background:#101114}#stage video,#layer,#layer svg{position:absolute;width:100%;height:100%;inset:0}.row{justify-content:space-between}#reply{flex:1;min-width:0}footer{max-width:1150px;margin:auto;padding:0 16px}canvas{width:100%;height:90px;cursor:crosshair}#status{margin-left:auto;max-width:320px;overflow-wrap:anywhere;max-height:60px;overflow:auto}select{max-width:190px}#files{display:flex;gap:6px;flex-wrap:wrap}
+
+.hot{color:#14200a}button:disabled{cursor:wait}dialog{color:white;background:#19191d;border:1px solid #454648;border-radius:18px;width:min(680px,94vw)}dialog::backdrop{background:#000a}#items{display:grid;grid-template-columns:1fr 1fr;gap:14px}#items>div{min-width:0;background:#111;padding:12px;border-radius:9px;overflow-wrap:anywhere}#keys,#assetFile{width:100%;margin:6px 0}#gain{width:80px;accent-color:#c8fa75;padding:0}#fx,#kind{min-width:0;flex:1}#stage #insert{filter:none}#insert[hidden]{display:none}#notes{min-height:70px}#raw{min-height:60px;max-height:20%}header{gap:7px}#status{font-size:12px}main{min-height:560px}#gain{min-width:35px}#vol{white-space:nowrap}@media(max-width:920px){main{grid-template-columns:17% 40% 1fr;gap:6px;padding:0 6px}.row{gap:4px}section,aside,article{padding:6px}#gain{width:50px}button,select{padding:7px}}
+</style>
+<dialog id="lib"><div class="row"><b>My graphics & sounds</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<h3>Stock video</h3>
+<div class="row"><select id="provider"><option value="pixabay">Pixabay</option><option value="pexels">Pexels</option></select><a id="getKey" target="_blank" rel="noreferrer" href="https://pixabay.com/api/docs/">Get Pixabay key ↗</a></div>
+<p id="currentScene"></p>
+<div class="row"><input id="pq" style="flex:1" placeholder="Basketball slow motion"><button id="webStock" class="hot">Open Pixabay ↗</button></div>
+<p><small>Sign in at Pixabay and copy your personal key from the API documentation. Without a key, open the stock site, download a video and import it below.</small></p>
+<div class="row"><input type="password" autocomplete="off" id="pk" style="min-width:0;flex:1" placeholder="Pixabay API key"><button id="ps">Search</button><button id="placeStock" class="hot">Find & place</button></div>
+<small>Only the search phrase is sent. A successful key stays in memory until reload. Find & place downloads one match and adds it to this scene.</small> <button id="forget">Forget key</button>
+<p id="pinfo" role="status"></p><div id="pgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+<hr><b>Local import</b><p>Video start in seconds <input id="offset" type="number" min="0" step=".1" value="0" style="width:90px"></p>
+<p>Import an image, a silent cutaway from a video (up to 5 seconds from your start time), or a sound effect (first 3 seconds). Files stay on this computer.</p>
+<input id="assetFile" type="file" accept="image/*,video/*,audio/*"><input id="keys" placeholder="Optional phrases, separated by commas"><button class="hot" id="add">Save to library</button> <small id="feedback"></small><div id="items"></div></dialog>
+<dialog id="brain">
+<div class="row"><b>✳ AI Director</b><button id="dismiss">Close</button></div>
+<p id="scope"></p>
+<textarea id="brief" rows="3" style="width:100%;background:#111;color:white;padding:12px;border-radius:10px;font:inherit" placeholder="Use missed basketball shots for setbacks. Score on the final success. Keep the speaker visible between shots."></textarea>
+<p><input id="key" type="password" autocomplete="off" style="width:100%" placeholder="OpenRouter key · cleared after each request"></p>
+<small>AI sends selected transcript text, your instructions and up to 60 asset names and tags to OpenRouter and its selected free provider. Video and audio stay local. The key is used for this request only. <a style="padding:1px" href="https://openrouter.ai/keys" target="_blank" rel="noreferrer">Get key ↗</a></small>
+<p class="row"><button id="offline">Local rules · offline</button><button class="hot" id="online">Plan with OpenRouter Free</button></p>
+<p id="progress" role="status"></p><div id="review" style="max-height:32vh;overflow:auto"></div>
+<div class="row"><button id="undoPlan" disabled>Undo last plan</button><button class="hot" id="accept" disabled>Apply to timeline</button></div>
+</dialog>
+<header><b><em>◢</em> Cutroom / Director</b><a href="/classic">Classic</a><select id="projects"></select><button id="library">Stock & Library</button><label class="hot">＋ Import footage<input hidden type=file id="upload" accept="video/*"></label><select id="length"><option value="30">30 seconds</option><option value="15">15 seconds</option><option value="60">60 seconds</option><option value="0">Full source</option></select><button id="auto">Auto edit</button><button id="ai" style="color:#c8fa75;border-color:#689442">✳ AI Director</button><button id="export" class="hot">Export MP4</button><span id="status">Opening…</span></header>
+<div id="presetbar"><strong>Template</strong><select id="look" aria-label="Picture style"><option value="natural">Original + captions</option><option value="raw">Original only</option><option value="design">Template graphics</option></select><select id="preset"></select><span id="guide"></span><button id="resetStyle">Rebuild style</button></div>
+<style>#presetbar{display:flex;align-items:center;gap:12px;padding:7px 3%;background:#18191c;border-bottom:1px solid #333}#preset{max-width:230px;color:#c8fa75}#guide{flex:1;color:#c4c6c8;font-size:13px}main{height:calc(100vh - 303px)}@media(max-width:750px){#presetbar{flex-wrap:wrap}#guide{min-width:190px}}</style><style>main[hidden]{display:none}#empty{text-align:center;padding:10vh 20px}#empty h1{font-size:38px;letter-spacing:-1.4px;margin:12px}#empty p{color:#b9bbc0;margin-bottom:28px}body:has(#empty:not([hidden])) footer,body:has(#empty:not([hidden])) #presetbar{display:none}</style>
+<div id="empty" hidden><em>CUTROOM　 /　 DIRECTOR</em><h1>Start your first reel</h1><p>Import a video to build your timeline, generate captions and try 11 templates.</p><label for="upload" class="hot">＋ Import footage</label></div><main><aside id="rail"></aside><section><div class="row"><b>✳ Edit notes</b><small id='modeLabel'>Local rules</small></div><div id="notes"></div><div class="row"><select id="kind"></select><button id="cut">Cut scene</button></div><div class="row"><select id="fx"></select><button id="listen">▶ SFX</button><input id="gain" type="range" min="0" max="100" value="65"><small id="vol">65%</small></div><form class="row"><input id="reply" placeholder="Try “show growth” or “cut”"><button>Apply</button></form><small>RAW　/　SOURCE</small><video id="raw" muted playsinline></video></section>
+<article><div class="row"><em>EDITED　/　PREVIEW</em><span id="time"></span></div><div id="stage"><video id="film" playsinline></video><video id="insert" muted playsinline hidden></video><div id="layer"></div></div></article></main>
+<footer><button id="play">▶ Play</button><button id="split">Start here</button><button id="end">End here</button><span id="range"></span><small>Source timeline · red scenes included · pauses trimmed on export</small><canvas width="2100" height="180" id="track"></canvas><div id="files"></div></footer>
+<script src="/stories"></script><script src="/motion"></script><script>
+const $=id=>document.getElementById(id),film=$('film'),raw=$('raw'),track=$('track'),ctx=track.getContext('2d'),statusBox=$('status');
+let job,sc=[],words=[],wave=[],start=0,end=0,index=-1,timer,revision=0,loading=false;
+const actions={basket:'Basketball · swish',miss:'Basketball · rim miss',clean:'Original shot without captions',speaker:'Return to the speaker',headline:'Fill the frame with type',crowd:'Multiply the dots',rise:'Build a rising chart',fall:'Step the bars down',network:'Connect the nodes',path:'Draw a journey',clock:'Spin the hands',draft:'Build a draft',degree:'Show graduation',growth:'Animate growth'};
+for(const k of Director.kinds)$('kind').add(new Option(k,k));
+const msg=s=>statusBox.textContent=s;
+async function api(path,body,headers={}){let r=await fetch('/'+path,body===undefined?{}:{method:'POST',headers:{'x-studio':'1',...headers},body});if(!r.ok)throw Error(await r.text());return r.json()}
+window.onunhandledrejection=e=>{msg(e.reason.message);loading=false};
+const sec=t=>t.toFixed(2)+'s';
+function files(j){$('files').replaceChildren();for(const o of j.outputs.slice(0,4)){let a=document.createElement('a');a.href='/media/'+j.id+'/'+o.file;a.textContent=(o.style==='Director'?(Director.styles[o.template||0]?.name||'Director')+' · ':'')+o.file;a.download=o.file;a.title='Save MP4';$('files').append(a)}}
+async function list(id){let all=await api('list');$('projects').replaceChildren(...all.map(j=>new Option(j.name,j.id)));if(all.length){$('projects').value=id||all.at(-1).id;openJob($('projects').value)}else{msg('Import footage to start');$('export').disabled=true;$('empty').hidden=false;document.querySelector('main').hidden=true}}
+async function openJob(id){
+ $('empty').hidden=true;document.querySelector('main').hidden=false;const rev=++revision;film.pause();clearTimeout(timer);loading=true;msg('Reading footage…');$('export').disabled=true;
+ let requested=false;
+ while(true){let j=await api('job/'+id);if(rev!==revision)return;msg(j.status);
+ if(j.busy){await new Promise(r=>setTimeout(r,1100));continue}
+ if(!j.words?.length){if(requested||!j.audio)throw Error(j.error||'Import a transcript in Editor first.');requested=true;await api('transcribe/'+id,'');continue}
+ job=j;break}
+ sc=Director.plan(job.words);sc.forEach(mapAsset);wave=[];raw.src=film.src='/media/'+id+'/source.mp4';film.style.objectFit=job.width>job.height?'cover':'contain';
+ film.onloadedmetadata=()=>{film.style.objectFit=!sourceView()&&film.videoWidth>film.videoHeight?'cover':'contain';film.currentTime=start};
+ files(job);$('look').value=localStorage.getItem('cutroom.look.'+job.id)||'natural';$('length').value=localStorage.getItem('cutroom.duration.'+job.id)||'30';loading=false;$('export').disabled=false;chooseStyle(Director.styles[localStorage.getItem('cutroom.template.'+job.id)]?.id??0);
+ let w=await api('wave/'+id);if(rev===revision){wave=w;draw()}
+}
+function showStock(){if($('look').value==='raw'){$('look').value='natural';localStorage.setItem('cutroom.look.'+job.id,'natural')}}
+ function enableGraphics(){$('look').value='design';localStorage.setItem('cutroom.look.'+job.id,'design')}
+ function sourceView(){return ['natural','raw'].includes($('look').value)}
+ function picture(s){return s.kind.startsWith('lib-')&&$('look').value==='natural'?s.kind:sourceView()?($('look').value==='raw'||s.kind==='clean'?'clean':'speaker'):s.kind}
+ function renderStyle(){return sourceView()?7:template}
+ $('look').onchange=()=>{if(job&&!loading){localStorage.setItem('cutroom.look.'+job.id,$('look').value);build()}};
+ let template=0,activePlan='Local rules';
+ for(const s of Director.styles)$('preset').add(new Option(String(s.id+1).padStart(2,'0')+' · '+s.name,s.id));
+ function styleKey(){return 'cutroom.v1.'+job.id+'.'+template+'.'+$('length').value}
+ function storeStyle(){
+ if(!job||loading||!sc.length)return;
+ try{localStorage.setItem('cutroom.duration.'+job.id,$('length').value);localStorage.setItem(styleKey(),JSON.stringify({stamp:job.captionVersion||0,start,end,len:$('length').value,activePlan,rows:sc.map(({kind,skip,fx,reason})=>({kind,skip,fx,reason}))}))}catch{}
+ }
+ function chooseStyle(id,restore=true){
+ film.pause();template=id;$('preset').value=id;backup=null;
+ const profile=Director.styles[id];$('guide').textContent=profile.guide;
+ if(!job||loading)return;
+ localStorage.setItem('cutroom.template.'+job.id,String(id));
+ let saved;try{saved=restore&&JSON.parse(localStorage.getItem(styleKey()))}catch{}
+ if(saved&&saved.stamp===(job.captionVersion||0)&&saved.rows.length===sc.length&&saved.len===$('length').value){
+ sc=Director.plan(job.words);saved.rows.forEach((r,i)=>Object.assign(sc[i],r));start=saved.start;end=saved.end;activePlan=saved.activePlan;build();seek(start);msg('Restored '+profile.name)
+ }else autoEdit()
+ }
+ $('preset').onchange=()=>{storeStyle();$('look').value='design';if(job)localStorage.setItem('cutroom.look.'+job.id,'design');chooseStyle(+$('preset').value)};
+ $('resetStyle').onclick=()=>chooseStyle(template,false);
+ function autoEdit(){if(!sc.length||loading)return;let len=+$('length').value;
+ sc=Director.plan(job.words);sc.forEach(mapAsset);activePlan='Local rules';
+ const first=len?Director.opening(sc,len,template):0;
+ Director.arrange(sc,template,first);
+ start=len?sc[first].a:0;end=len?Math.min(job.duration,start+len):job.duration;
+ const last=sc.filter(s=>s.b<=end&&s.b>start+len*.75).at(-1);if(len&&last)end=last.b;
+ sc.forEach(s=>s.skip=false);build();seek(start);msg('Edit ready · '+sc.length+' source scenes')}
+function build(){
+ film.style.objectFit=!sourceView()&&film.videoWidth>film.videoHeight?'cover':'contain';storeStyle();$('modeLabel').textContent=activePlan;$('guide').textContent=sourceView()?($('look').value==='raw'?'Full color · original shot throughout':'Full color · captions and selected cutaways'):Director.styles[template].guide;
+ words=sc.flatMap((s,i)=>s.words.map(w=>({...w,scene:i,template:renderStyle(),kind:picture(s),fx:sourceView()&&s.fx==='auto'?'off':s.fx})));
+ cues=Director.events(words,job.duration,1);for(const id of ['rail','notes'])$(id).replaceChildren();
+ sc.forEach((s,i)=>{
+ const a=document.createElement('button'),b=document.createElement('button'),img=new Image();
+ img.src='data:image/svg+xml,'+encodeURIComponent(Director.svg(words,s.words[Math.floor(s.words.length/2)].a+.005,Stories));
+ if(picture(s).startsWith('lib-')){const v=document.createElement('video');v.src='/asset/'+s.kind+'#t=0.1';v.muted=true;v.style='width:100%;height:88px';a.append(v)}else a.append(img);
+ a.append(document.createTextNode((i+1)+' · '+sec(s.a)+' '+(actions[picture(s)]||s.kind)));
+ b.textContent='“'+s.text+'”';let l=document.createElement('small');l.style.display='block';l.textContent=s.skip?'Cut':sourceView()?actions[picture(s)]:actions[s.kind]+(s.reason?' · '+s.reason:'');b.append(l);
+ a.onclick=b.onclick=()=>{film.pause();seek(s.a)};for(const el of [a,b])el.style.opacity=s.skip||s.a>=end||s.b<=start?.5:1;
+ $('rail').append(a);$('notes').append(b)
+ });index=-1;sync()
+}
+function seek(t){silence();lastTime=t-.06;film.currentTime=raw.currentTime=Math.max(0,Math.min(job.duration,t));sync()}
+function sync(){
+ if(!sc.length||loading)return;
+ const t=film.currentTime,i=Math.max(0,sc.findLastIndex(s=>s.a<=t+.001));
+ if(i!==index){for(const id of ['rail','notes']){let el=$(id);el.children[index]?.classList.remove('sel');el.children[i].classList.add('sel');el.children[i].scrollIntoView({block:'nearest'})}
+ index=i;$('fx').value=sc[i].fx;$('kind').value=sc[i].kind;$('cut').textContent=sc[i].skip?'Restore':'Cut scene'}
+ mediaAt(t,sc[i]);$('time').textContent=sec(t);$('layer').innerHTML=Director.svg(words,t,Stories);draw()
+}
+function draw(){
+ if(!job)return;const x=t=>2100*t/job.duration;ctx.clearRect(0,0,2100,180);
+ sc.forEach((s,i)=>{ctx.fillStyle=s.skip?'#303034':i===index?'#c8fa75':'#578238';ctx.fillRect(x(s.a),8,Math.max(1,x(s.b-s.a)-3),60);ctx.fillStyle=i===index?'#101114':'white';ctx.font='21px Arial';if(x(s.b-s.a)>95)ctx.fillText(s.kind.startsWith('lib-')?'clip':s.kind,x(s.a)+5,47,x(s.b-s.a)-10)});
+ ctx.fillStyle='#b2db75';wave.forEach((v,i)=>ctx.fillRect(2100*i/wave.length,124-v*48,1.3,2+96*v));
+ ctx.fillStyle='#101013b0';ctx.fillRect(0,0,x(start),180);ctx.fillRect(x(end),0,2100,180);
+ ctx.fillStyle='white';ctx.fillRect(x(film.currentTime),0,4,180);$('range').textContent=sec(start)+' – '+sec(end)
+}
+function tick(){if(film.paused||loading)return;let t=film.currentTime;if(t>=end){film.pause();return}
+ let s=sc.find(s=>s.skip&&t>=s.a&&t<s.b);if(s){seek(s.b);requestAnimationFrame(tick);return}
+ if(Math.abs(raw.currentTime-film.currentTime)>.12)raw.currentTime=film.currentTime;
+ audioTick(film.currentTime);sync();requestAnimationFrame(tick)}
+film.onplay=()=>{lastTime=film.currentTime-.055;raw.play().catch(()=>{});$('play').textContent='Pause';tick()};film.onpause=()=>{silence();raw.pause();$('play').textContent='▶ Play'};
+$('play').onclick=()=>{if(!film.paused)return film.pause();if(film.currentTime>=end||film.currentTime<start)seek(start);film.play()};
+track.onclick=e=>seek(e.offsetX/track.clientWidth*job.duration);
+$('split').onclick=()=>{if(film.currentTime<end-.5){start=film.currentTime;build()}};
+$('end').onclick=()=>{if(film.currentTime>start+.5){end=film.currentTime;build()}};
+$('kind').onchange=()=>{enableGraphics();sc[index].kind=$('kind').value;build()};
+$('cut').onclick=()=>{sc[index].skip=!sc[index].skip;build()};
+document.querySelector('form').onsubmit=e=>{e.preventDefault();let q=$('reply').value.toLowerCase(),k=Director.kinds.find(k=>q.split(/\s+/).includes(k));if(/cut|restore/.test(q))sc[index].skip=!q.includes('restore');else if(k){enableGraphics();sc[index].kind=k}else return msg('Use a scene name from the menu, cut or restore.');build();$('reply').value='';msg('Scene updated')};
+$('auto').onclick=autoEdit;$('length').onchange=()=>chooseStyle(template);
+$('projects').onchange=()=>openJob($('projects').value);
+$('upload').onchange=async()=>{let f=$('upload').files[0];if(f){msg('Importing…');let j=await api('upload',f,{'x-name':encodeURIComponent(f.name)});list(j.id)}};
+$('export').onclick=async()=>{
+ let id=job.id,rev=revision,cuts=sc.filter(s=>s.skip&&s.b>start&&s.a<end).map(s=>[s.a,s.b]);
+ if(!sc.some(s=>!s.skip&&s.b>start&&s.a<end))return msg('Restore a scene first');
+ if(end-start>120||cuts.length>80)return msg('Select up to 120 seconds and 80 cuts.');
+ await api('render/'+id,JSON.stringify({style:'Director',template:renderStyle(),scenes:sc.map(picture),effects:sc.map(s=>sourceView()&&s.fx==='auto'?'off':s.fx),level:+$("gain").value/100,cuts,exact:true,count:1,start,seconds:end-start,fit:sourceView()?'contain':'auto',captions:$('look').value!=='raw',graphics:false,auto:true,trim:true,hd:false,text:job.words.map(w=>w.text)}));
+ $('export').disabled=true;
+ async function poll(){let j=await api('job/'+id);if(rev!==revision)return;msg(j.error||j.status);files(j);if(j.busy)timer=setTimeout(poll,1400);else $('export').disabled=false}poll()
+};
+let assets=[],bank=[],cues=[],lastTime=-1,playing=new Set();
+const insert=$('insert');
+function matchAsset(s,sound){
+ return assets.find(a=>a.sound===sound&&a.keys.toLowerCase().split(',').some(k=>k.trim()&&(' '+s.text.toLowerCase().replace(/[^a-z0-9 ]/g,' ')+' ').includes(' '+k.trim()+' ')))
+}
+function mapAsset(s){
+ s.kind=matchAsset(s,false)?.id||s.kind;s.fx=matchAsset(s,true)?.id||'auto'
+}
+function audition(id){
+ if(!id||id==='off')return;
+ let a=new Audio((id.startsWith('lib-')?'/asset/':'/sound/')+id);
+ a.volume=+$('gain').value/100;playing.add(a);a.onended=()=>playing.delete(a);
+ a.play().catch(()=>{playing.delete(a);msg('Could not play effect')})
+}
+function silence(){for(let a of playing)a.pause();playing.clear();insert.pause()}
+function audioTick(t){
+ if(t<lastTime||t-lastTime>.3)lastTime=t-.04;
+ for(const c of cues)if(c.at>lastTime&&c.at<=t+.02)audition(c.id);
+ lastTime=t+.02
+}
+function mediaAt(t,s){
+ const active=picture(s).startsWith('lib-')&&t>=s.a&&t<s.b;
+ insert.hidden=!active;
+ if(!active){insert.pause();return}
+ if(insert.dataset.key!==s.kind){insert.src='/asset/'+s.kind;insert.dataset.key=s.kind}
+ if(Math.abs(insert.currentTime-(t-s.a))>.12)insert.currentTime=t-s.a;
+ if(!film.paused&&insert.paused)insert.play().catch(()=>{})
+}
+function showAssets(){
+ $('items').replaceChildren();
+ $('kind').replaceChildren(...Director.kinds.map(k=>new Option(k,k)));
+ $('fx').replaceChildren(new Option('Auto sound','auto'),new Option('Silent','off'),...bank.map(a=>new Option(a.name,a.id)));
+ for(const a of assets){
+ const row=document.createElement('div'),demo=document.createElement(a.sound?'audio':'video'),title=document.createElement('p'),use=document.createElement('button');
+ demo.controls=true;demo.preload='metadata';demo.src='/asset/'+a.id;demo.style='max-width:100%;max-height:165px';title.textContent=a.name+' · '+(a.keys||'Manual');
+ use.textContent='Use on scene';use.onclick=()=>{if(index<0)return;if(!a.sound)showStock();sc[index][a.sound?'fx':'kind']=a.id;build();$('lib').close()};
+ row.append(demo,title,use);if(a.source){const source=document.createElement('a');source.href=a.source;source.textContent='Pixabay ↗';source.target='_blank';source.rel='noreferrer';row.append(source)}$('items').append(row);
+ $(a.sound?'fx':'kind').add(new Option(a.name,a.id));actions[a.id]=a.name
+ }
+ if(sc[index]){$('kind').value=sc[index].kind;$('fx').value=sc[index].fx}
+}
+
+const stockKeys=new Map();
+let stockSession=0;
+function stockDisplay(){
+ const name=$('provider').value==='pixabay'?'Pixabay':'Pexels';
+ $('pk').value='';$('pk').placeholder=stockKeys.has($('provider').value)?name+' connected':name+' API key';
+ $('webStock').textContent='Open '+name+' ↗';$('getKey').textContent='Get '+name+' key ↗';
+ $('getKey').href=name==='Pixabay'?'https://pixabay.com/api/docs/':'https://www.pexels.com/api/';
+ $('pgrid').replaceChildren();$('pinfo').textContent='';stockSession++
+}
+$('provider').onchange=stockDisplay;
+$('forget').onclick=()=>{stockKeys.delete($('provider').value);stockDisplay();$('pinfo').textContent='Key cleared.'};
+$('library').onclick=()=>{
+ film.pause();stockDisplay();
+ $('currentScene').textContent=sc[index]?'Scene '+(index+1)+' · '+sc[index].text:'Save a clip to the library';
+ const s=sc[index];
+ $('pq').value=s?({basket:'basketball swish',miss:'basketball missed shot',degree:'graduation ceremony',growth:'business growth',draft:'writing notes',clock:'clock ticking'}[s.kind]||s.focus.replace(/[^a-z0-9 ]/gi,'')):'';
+ $('lib').showModal()
+};
+$('lib').onclose=()=>{stockSession++;$('pk').value='';$('pgrid').replaceChildren();$('pinfo').textContent=''};
+$('webStock').onclick=()=>{
+ const q=$('pq').value.trim();if(!q)return $('pinfo').textContent='Enter a search phrase.';
+ $('keys').value=q;window.open(($('provider').value==='pixabay'?'https://pixabay.com/videos/search/':'https://www.pexels.com/search/videos/')+encodeURIComponent(q)+'/','_blank','noopener,noreferrer')
+};
+
+async function stockSearch(auto){
+ const session=++stockSession,provider=$('provider').value,query=$('pq').value.trim(),key=$('pk').value.trim()||stockKeys.get(provider)||'';
+ const target=sc[index],project=job?.id;
+ $('pk').value='';$('pgrid').replaceChildren();$('ps').disabled=$('placeStock').disabled=true;$('pinfo').textContent='Searching…';
+ const place=async(r,offset)=>{
+ $('pinfo').textContent='Preparing '+r.credit+'…';
+ const a=await api(provider,JSON.stringify({token:r.token,offset}));assets.unshift(a);showAssets();
+ if(session!==stockSession||job?.id!==project)return msg('Clip saved in library');
+ if(target&&target===sc[index]){showStock();target.kind=a.id;target.reason=r.credit;build();seek(target.a)}
+ $('lib').close();msg('Saved '+r.credit+(target?' · placed on scene':''))
+ };
+ try{
+ const rows=await api(provider,JSON.stringify({key,query}));
+ if(session!==stockSession)return;
+ if(key){stockKeys.set(provider,key);$('pk').placeholder='Connected · '+provider}
+ $('pinfo').textContent=rows.length?'Pause a preview at the desired start.':'No video found. Try another phrase.';
+ if(auto&&rows.length)return await place(rows[0],Math.max(0,((rows[0].duration||5)-5)/2));
+ for(const r of rows){
+ const box=document.createElement('div'),v=document.createElement('video'),link=document.createElement('a'),use=document.createElement('button');
+ v.controls=true;v.muted=true;v.preload='metadata';v.src=r.src;v.style='width:100%;height:185px';
+ link.href=r.page;link.textContent=r.credit;link.target='_blank';link.rel='noreferrer';link.style='display:block;font-size:12px';
+ use.textContent='Place from playhead';use.onclick=async()=>{v.pause();use.disabled=true;try{await place(r,v.currentTime)}catch(e){$('pinfo').textContent=e.message}finally{use.disabled=false}};
+ box.append(v,link,use);$('pgrid').append(box)
+ }
+ }catch(e){if(session===stockSession)$('pinfo').textContent=e.message}finally{$('ps').disabled=$('placeStock').disabled=false}
+}
+$('ps').onclick=()=>stockSearch(false);
+$('placeStock').onclick=()=>stockSearch(true);
+$('add').onclick=async()=>{
+ const f=$('assetFile').files[0];if(!f)return $('feedback').textContent='Select a file first';
+ $('add').disabled=true;$('feedback').textContent='Preparing…';
+ try{
+ const a=await api('library',f,{'x-offset':$('offset').value,'x-name':encodeURIComponent(f.name),'x-keys':encodeURIComponent($('keys').value),'x-type':f.type.startsWith('audio/')?'sound':'video'});
+ assets.unshift(a);showAssets();
+ for(const s of sc)if(matchAsset(s,a.sound)?.id===a.id)s[a.sound?'fx':'kind']=a.id;
+ if(!a.sound&&sc[index]){showStock();sc[index].kind=a.id;sc[index].reason=a.name}if(sc.length)build();$('feedback').textContent='Saved locally. Matching scenes updated.';$('assetFile').value='';$('keys').value=''
+ }catch(e){$('feedback').textContent=e.message}finally{$('add').disabled=false}
+};
+$('fx').onchange=()=>{sc[index].fx=$('fx').value;build();$('listen').click()};
+$('listen').onclick=()=>{let s=sc[index];if(s){const id=s.fx==='auto'?Director.soundFor(s):s.fx;if(id&&id!=='off')audition(id);else msg('Silent scene · choose a sound from the menu')}};
+$('gain').oninput=()=>{$('vol').textContent=$('gain').value+'%';for(const a of playing)a.volume=+$('gain').value/100};
+let proposed=null,backup=null,requestId=0;
+const brain=$('brain');
+$('ai').onclick=()=>{
+ if(loading||!sc.length)return msg('Load footage with speech first');
+ film.pause();$('scope').textContent=Director.styles[template].name+' · '+sec(start)+' – '+sec(end)+' · '+sc.filter(s=>s.a<end&&s.b>start).length+' scenes';
+ proposed=null;$('review').replaceChildren();$('progress').textContent='Review cuts, graphics and sound before applying.';$('accept').disabled=true;
+ $('undoPlan').disabled=backup?.rev!==revision;brain.showModal()
+};
+$('dismiss').onclick=()=>brain.close();
+brain.onclose=()=>{requestId++;$('key').value='';$('online').disabled=$('offline').disabled=false};
+async function propose(mode){
+ const ticket=++requestId;
+ const rev=revision;
+ $('online').disabled=$('offline').disabled=$('accept').disabled=true;
+ $('review').replaceChildren();$('progress').textContent='Planning scenes…';
+ const key=mode==='ai'?$('key').value:'';$('key').value='';
+ try{
+ const result=await api('plan/'+job.id,JSON.stringify({mode,key,start,end,template,brief:$('brief').value}));
+ if(ticket!==requestId||rev!==revision||!brain.open)return;
+ proposed=result.rows;brain.dataset.mode=mode==='ai'?'AI plan':'Local plan';
+ $('progress').textContent=result.model+' · '+proposed.length+' proposals · '+proposed.filter(x=>x.cut).length+' cuts. Unlisted scenes stay unchanged.';
+ for(const r of proposed){
+ const s=sc[r.i],row=document.createElement('p'),note=document.createElement('small');
+ row.textContent=sec(s.a)+'  “'+s.text+'”';note.style='display:block;color:#c8fa75';
+ note.textContent=r.cut?'CUT · '+r.why:(actions[r.kind]||r.kind)+' / '+(assets.find(a=>a.id===r.fx)?.name||r.fx)+' · '+r.why;
+ row.append(note);$('review').append(row)
+ }
+ $('accept').disabled=false
+ }catch(e){if(ticket===requestId)$('progress').textContent=e.message}finally{if(ticket===requestId)$('online').disabled=$('offline').disabled=false}
+}
+$('online').onclick=()=>propose('ai');$('offline').onclick=()=>propose('local');
+$('accept').onclick=()=>{
+ if(!proposed)return;
+ enableGraphics();backup={rev:revision,sc:structuredClone(sc),activePlan};activePlan=brain.dataset.mode;
+ for(const r of proposed){
+ const s=sc[r.i];s.kind=r.kind;s.fx=r.fx==='auto'?matchAsset(s,true)?.id||'auto':r.fx;s.skip=r.cut;s.reason=r.why
+ }
+ brain.close();build();seek(start);msg('Plan applied · preview or export')
+};
+$('undoPlan').onclick=()=>{if(backup?.rev!==revision)return;sc=backup.sc;activePlan=backup.activePlan;backup=null;brain.close();build();seek(start);msg('Previous scenes restored')};
+
+async function init(){[assets,bank]=await Promise.all([api('library'),api('bank')]);showAssets();await list()}
+init()
+
+</script>

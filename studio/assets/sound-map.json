@@ -1,0 +1,130 @@
+[
+  {
+    "id": "boom",
+    "name": "Bass drop",
+    "label": "Hook / big reveal",
+    "level": 36,
+    "words": "expensive,huge,shocking,secret",
+    "viral": true
+  },
+  {
+    "id": "rewind",
+    "name": "Record pull",
+    "label": "Correction",
+    "level": 28,
+    "words": "actually,wait,stop,back",
+    "viral": true
+  },
+  {
+    "id": "squeak",
+    "name": "Double take",
+    "label": "Disbelief",
+    "level": 19,
+    "words": "really,seriously,what",
+    "viral": true
+  },
+  {
+    "id": "glitch",
+    "name": "Glitch cut",
+    "label": "Mistake",
+    "level": 18,
+    "words": "mistake,mistakes,fail,failed,error",
+    "viral": true
+  },
+  {
+    "id": "tumble",
+    "name": "Comic fall",
+    "label": "Bad outcome",
+    "level": 21,
+    "words": "wrong,lost,never,unfortunately",
+    "viral": true
+  },
+  {
+    "id": "flash",
+    "name": "Camera snap",
+    "label": "Evidence",
+    "level": 32,
+    "words": "proof,example,show,look",
+    "viral": true
+  },
+  {
+    "id": "suction",
+    "name": "Vacuum pull",
+    "label": "Build-up",
+    "level": 32,
+    "words": "gather,collect,before",
+    "viral": true
+  },
+  {
+    "id": "sparkle",
+    "name": "Lightbulb",
+    "label": "Solution",
+    "level": 15,
+    "words": "idea,solution,success,win",
+    "viral": true
+  },
+  {
+    "id": "pop",
+    "name": "Pop",
+    "label": "Search / card",
+    "level": 30,
+    "words": "research,researcher,search,find",
+    "viral": false
+  },
+  {
+    "id": "thud",
+    "name": "Impact",
+    "label": "Start / action",
+    "level": 32,
+    "words": "start,go,begin",
+    "viral": false
+  },
+  {
+    "id": "click",
+    "name": "Key tap",
+    "label": "Writing",
+    "level": 39,
+    "words": "drafting,draft,writing,write,type",
+    "viral": false
+  },
+  {
+    "id": "buzz",
+    "name": "Buzzer",
+    "label": "Warning",
+    "level": 20,
+    "words": "bad,no,problem,avoid",
+    "viral": false
+  },
+  {
+    "id": "coin",
+    "name": "Cash ring",
+    "label": "Money",
+    "level": 16,
+    "words": "money,cost,price,profit,spending",
+    "viral": false
+  },
+  {
+    "id": "paper",
+    "name": "Page shuffle",
+    "label": "Document pile",
+    "level": 32,
+    "words": "everything,papers,notes,documents",
+    "viral": false
+  },
+  {
+    "id": "spring",
+    "name": "Boing",
+    "label": "Surprise",
+    "level": 23,
+    "words": "wow,crazy,funny,surprise",
+    "viral": false
+  },
+  {
+    "id": "swipe",
+    "name": "Whoosh",
+    "label": "Transition",
+    "level": 24,
+    "words": "then,next,finally",
+    "viral": false
+  }
+]
