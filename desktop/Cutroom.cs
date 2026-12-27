@@ -7,6 +7,8 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.WinForms;
 using Microsoft.Web.WebView2.Core;
 
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.1.0.0")]
 class Cutroom:Form {
  const string url="http://127.0.0.1:14319";
  string root=AppDomain.CurrentDomain.BaseDirectory;

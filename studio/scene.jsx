@@ -28,13 +28,14 @@ function Film({protect,words,style,fit,accent,cards,captions,frames}){
 }
 import Director from './director.js';
 import Stories from './stories.js';
-function Directed({words,fit}){
+function Directed({words,fit,filter,assetLayout}){
+ const filterCss=Director.filters.find(x=>x.id===filter)?.css||'none',assetStyle=Director.assetLayouts.find(x=>x.id===assetLayout)?.style||Director.assetLayouts[0].style;
  const t=useCurrentFrame()/25;
  return <AbsoluteFill style={{background:'#101114'}}>
- <OffthreadVideo muted src={staticFile('clip.mp4')} style={{width:'100%',height:'100%',objectFit:fit}}/>
+ <OffthreadVideo muted src={staticFile('clip.mp4')} style={{width:'100%',height:'100%',objectFit:fit,filter:filterCss}}/>
  {words.map((w,i)=>{if(!w.kind.startsWith('lib-')||words[i-1]?.scene===w.scene)return null;
  const from=Math.max(0,Math.round(w.a*25)),end=words.filter(x=>x.scene===w.scene).at(-1).b;
- return <Sequence key={i} from={from} durationInFrames={Math.max(1,Math.ceil(end*25)-from)}><OffthreadVideo muted src={staticFile(w.kind+'.mp4')} style={{width:'100%',height:'100%'}}/></Sequence>})}
+ return <Sequence key={i} from={from} durationInFrames={Math.max(1,Math.ceil(end*25)-from)}><OffthreadVideo muted src={staticFile(w.kind+'.mp4')} style={{position:'absolute',...assetStyle,filter:filterCss}}/></Sequence>})}
  <AbsoluteFill dangerouslySetInnerHTML={{__html:Director.svg(words,t,Stories)}}/>
  </AbsoluteFill>
 }

@@ -16,7 +16,7 @@ async function add(req,video){
  if(fs.statSync(file+'.mp4').size<500)throw Error('No video frames')
  }
  const item={name,keys,id,sound};
- if(/^https:\/\/pixabay\.com\//.test(req.headers['x-source']||''))item.source=req.headers['x-source'];fs.writeFileSync(file+'.json',JSON.stringify(item));return item
+ try{const u=new URL(req.headers['x-source']);if(u.protocol==='https:'&&['pixabay.com','www.pexels.com'].includes(u.hostname)&&!u.username&&!u.password&&!u.port)item.source=u.href;}catch{}fs.writeFileSync(file+'.json',JSON.stringify(item));return item
  }finally{for(const ext of ['.input','.pcm'])fs.rmSync(file+ext,{force:true})}
 }
 module.exports={items,add}

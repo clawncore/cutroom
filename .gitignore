@@ -9,6 +9,7 @@
 !/desktop/*.ps1
 !/desktop/*.cjs
 !/desktop/README.md
+!/desktop/THIRD-PARTY-NOTICES.md
 !/studio/
 /studio/*
 !/studio/*.js
@@ -24,5 +25,12 @@
 !/studio/assets/*.txt
 !/studio/assets/*.woff2
 !/studio/assets/sound-map.json
+!/studio/assets/demos/
+!/studio/assets/demos/podcast.jpg
+!/studio/assets/demos/research.jpg
+!/studio/assets/demos/lifestyle.jpg
+!/studio/assets/demos/podcast.mp4
+!/studio/assets/demos/research.mp4
+!/studio/assets/demos/lifestyle.mp4
 !/studio/assets/*.wav
 /studio/assets/lib-*

@@ -1,5 +1,5 @@
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{run}=require('./pexels.cjs'),{execFileSync}=require('child_process');
-const ff=path.resolve('../node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe');
+const ff=require('./ffmpeg.cjs');
 const dir=fs.mkdtempSync(path.resolve('stock-test-'));process.chdir(dir);const f='test.mp4';execFileSync(ff,['-loglevel','error','-f','lavfi','-i','color=c=blue:s=180x320:d=2','-c:v','libx264',f]);
 (async()=>{
  const o={provider:'pixabay',key:'mock-key',query:'basketball'};let count=0;

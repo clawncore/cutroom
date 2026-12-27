@@ -126,5 +126,1738 @@
     "level": 24,
     "words": "then,next,finally",
     "viral": false
+  },
+  {
+    "id": "airrise",
+    "name": "Air rise",
+    "label": "Reveal / build-up",
+    "level": 19,
+    "words": "reveal,imagine,discover",
+    "viral": false
+  },
+  {
+    "id": "deepimpact",
+    "name": "Deep impact",
+    "label": "Emphasis",
+    "level": 27,
+    "words": "power,impact,breakthrough",
+    "viral": false
+  },
+  {
+    "id": "softtap",
+    "name": "Soft tap",
+    "label": "Minimal UI / title",
+    "level": 16,
+    "words": "create,design,brand",
+    "viral": false
+  },
+  {
+    "id": "datapulse",
+    "name": "Data pulse",
+    "label": "Tech / interface",
+    "level": 18,
+    "words": "digital,software,code",
+    "viral": false
+  },
+  {
+    "id": "crfx-impact-sub",
+    "name": "Sub Pressure Hit",
+    "label": "Impacts / bass • deep",
+    "level": 30,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "bass",
+      "deep",
+      "cinematic",
+      "reveal"
+    ],
+    "duration": 0.85,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-punch",
+    "name": "Tight Punch",
+    "label": "Impacts / punch • short",
+    "level": 27,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "punch",
+      "short",
+      "emphasis"
+    ],
+    "duration": 0.27,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-slam",
+    "name": "Heavy Door Slam",
+    "label": "Impacts / slam • door",
+    "level": 28,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "slam",
+      "door",
+      "dramatic"
+    ],
+    "duration": 0.52,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-stomp",
+    "name": "Soft Stomp",
+    "label": "Impacts / organic • thud",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "organic",
+      "thud",
+      "footstep"
+    ],
+    "duration": 0.41,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-tap",
+    "name": "Desk Knock",
+    "label": "Impacts / wood • knock",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "wood",
+      "knock",
+      "foley"
+    ],
+    "duration": 0.23,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-snap",
+    "name": "Sharp Crack",
+    "label": "Impacts / sharp • crack",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "sharp",
+      "crack",
+      "transient"
+    ],
+    "duration": 0.2,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-thunder",
+    "name": "Distant Thunder Hit",
+    "label": "Impacts / rumble • atmosphere",
+    "level": 24,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "rumble",
+      "atmosphere",
+      "long"
+    ],
+    "duration": 1.42,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-metal",
+    "name": "Metal Body Hit",
+    "label": "Impacts / metal • clang",
+    "level": 26,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "metal",
+      "clang",
+      "action"
+    ],
+    "duration": 0.58,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-boom",
+    "name": "Cinematic Boom",
+    "label": "Impacts / low • impact",
+    "level": 30,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "low",
+      "impact",
+      "cinema"
+    ],
+    "duration": 1.05,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-impact-dust",
+    "name": "Dusty Thump",
+    "label": "Impacts / dust • texture",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Impacts",
+    "tags": [
+      "impacts",
+      "dust",
+      "texture",
+      "soft"
+    ],
+    "duration": 0.64,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-fast",
+    "name": "Fast Air Pass",
+    "label": "Whooshes / fast • swish",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "fast",
+      "swish",
+      "transition"
+    ],
+    "duration": 0.25,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-soft",
+    "name": "Silk Swipe",
+    "label": "Whooshes / soft • smooth",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "soft",
+      "smooth",
+      "swipe"
+    ],
+    "duration": 0.47,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-bass",
+    "name": "Bass Air Sweep",
+    "label": "Whooshes / bass • sweep",
+    "level": 24,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "bass",
+      "sweep",
+      "motion"
+    ],
+    "duration": 0.78,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-sharp",
+    "name": "Sharp Edge Swish",
+    "label": "Whooshes / sharp • cut",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "sharp",
+      "cut",
+      "bright"
+    ],
+    "duration": 0.3,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-long",
+    "name": "Long Air Flyby",
+    "label": "Whooshes / flyby • long",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "flyby",
+      "long",
+      "pass"
+    ],
+    "duration": 1.25,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-paper",
+    "name": "Paper Whip",
+    "label": "Whooshes / paper • whip",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "paper",
+      "whip",
+      "texture"
+    ],
+    "duration": 0.35,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-slow",
+    "name": "Slow Pull",
+    "label": "Whooshes / pull • easing",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "pull",
+      "easing",
+      "transition"
+    ],
+    "duration": 0.92,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-reverse",
+    "name": "Reverse Suction",
+    "label": "Whooshes / reverse • suck",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "reverse",
+      "suck",
+      "reveal"
+    ],
+    "duration": 0.54,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-space",
+    "name": "Space Drift",
+    "label": "Whooshes / space • ambient",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "space",
+      "ambient",
+      "float"
+    ],
+    "duration": 1.1,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-whoosh-near",
+    "name": "Near Camera Pass",
+    "label": "Whooshes / camera • movement",
+    "level": 24,
+    "words": "",
+    "viral": false,
+    "category": "Whooshes",
+    "tags": [
+      "whooshes",
+      "camera",
+      "movement",
+      "pass"
+    ],
+    "duration": 0.4,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-air",
+    "name": "Air Pressure Rise",
+    "label": "Risers / anticipation • air",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "anticipation",
+      "air",
+      "reveal"
+    ],
+    "duration": 0.75,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-sub",
+    "name": "Sub-Bass Lift",
+    "label": "Risers / bass • build",
+    "level": 24,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "bass",
+      "build",
+      "cinema"
+    ],
+    "duration": 1.18,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-noise",
+    "name": "Bright Noise Lift",
+    "label": "Risers / noise • bright",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "noise",
+      "bright",
+      "transition"
+    ],
+    "duration": 1.02,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-short",
+    "name": "Micro Build",
+    "label": "Risers / short • quick",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "short",
+      "quick",
+      "tease"
+    ],
+    "duration": 0.28,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-tension",
+    "name": "Tension Curl",
+    "label": "Risers / tension • suspense",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "tension",
+      "suspense",
+      "long"
+    ],
+    "duration": 1.52,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-pull",
+    "name": "Magnetic Draw",
+    "label": "Risers / magnet • pull",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "magnet",
+      "pull",
+      "abstract"
+    ],
+    "duration": 0.62,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-glass",
+    "name": "Glass Pressure",
+    "label": "Risers / glass • shimmer",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "glass",
+      "shimmer",
+      "elevate"
+    ],
+    "duration": 0.95,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-engine",
+    "name": "Engine Windup",
+    "label": "Risers / machine • build",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "machine",
+      "build",
+      "motion"
+    ],
+    "duration": 1.32,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-fizz",
+    "name": "Fizz Lift",
+    "label": "Risers / fizz • spray",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "fizz",
+      "spray",
+      "reveal"
+    ],
+    "duration": 0.6,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-riser-zoom",
+    "name": "Focus Zoom",
+    "label": "Risers / zoom • focus",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Risers",
+    "tags": [
+      "risers",
+      "zoom",
+      "focus",
+      "camera"
+    ],
+    "duration": 0.48,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-sink",
+    "name": "Sub Sink",
+    "label": "Downlifters / bass • drop",
+    "level": 25,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "bass",
+      "drop",
+      "fall"
+    ],
+    "duration": 0.87,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-dive",
+    "name": "Fast Dive",
+    "label": "Downlifters / dive • sweep",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "dive",
+      "sweep",
+      "whoop"
+    ],
+    "duration": 0.33,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-soft",
+    "name": "Soft Descent",
+    "label": "Downlifters / calm • exit",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "calm",
+      "exit",
+      "fade"
+    ],
+    "duration": 0.96,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-disappear",
+    "name": "Disappear Puff",
+    "label": "Downlifters / puff • exit",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "puff",
+      "exit",
+      "disappear"
+    ],
+    "duration": 0.42,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-wind",
+    "name": "Wind Release",
+    "label": "Downlifters / release • air",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "release",
+      "air",
+      "transition"
+    ],
+    "duration": 0.7,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-fall",
+    "name": "Falling Weight",
+    "label": "Downlifters / weight • fall",
+    "level": 25,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "weight",
+      "fall",
+      "dramatic"
+    ],
+    "duration": 0.54,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-speed",
+    "name": "Speed Brake",
+    "label": "Downlifters / brake • velocity",
+    "level": 24,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "brake",
+      "velocity",
+      "action"
+    ],
+    "duration": 0.49,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-fail",
+    "name": "Comic Failure Drop",
+    "label": "Downlifters / comedy • failure",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "comedy",
+      "failure",
+      "fall"
+    ],
+    "duration": 0.59,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-space",
+    "name": "Deep Space Exit",
+    "label": "Downlifters / space • exit",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "space",
+      "exit",
+      "ambient"
+    ],
+    "duration": 1.35,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-down-settle",
+    "name": "Dust Settles",
+    "label": "Downlifters / dust • settle",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Downlifters",
+    "tags": [
+      "downlifters",
+      "dust",
+      "settle",
+      "texture"
+    ],
+    "duration": 0.78,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-select",
+    "name": "Selection Tick",
+    "label": "Interface / selection • tick",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "selection",
+      "tick",
+      "button"
+    ],
+    "duration": 0.11,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-confirm",
+    "name": "Confirm Bleep",
+    "label": "Interface / confirm • bleep",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "confirm",
+      "bleep",
+      "button"
+    ],
+    "duration": 0.23,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-cancel",
+    "name": "Cancel Tap",
+    "label": "Interface / cancel • error",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "cancel",
+      "error",
+      "tap"
+    ],
+    "duration": 0.19,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-toggle",
+    "name": "Toggle Switch",
+    "label": "Interface / toggle • switch",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "toggle",
+      "switch",
+      "click"
+    ],
+    "duration": 0.14,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-key",
+    "name": "Tiny Key Press",
+    "label": "Interface / key • tap",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "key",
+      "tap",
+      "keyboard"
+    ],
+    "duration": 0.085,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-hover",
+    "name": "Gentle Hover",
+    "label": "Interface / hover • soft",
+    "level": 17,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "hover",
+      "soft",
+      "subtle"
+    ],
+    "duration": 0.28,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-camera",
+    "name": "Camera Shutter Accent",
+    "label": "Interface / camera • shutter",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "camera",
+      "shutter",
+      "click"
+    ],
+    "duration": 0.17,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-message",
+    "name": "Message Bubble",
+    "label": "Interface / message • pop",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "message",
+      "pop",
+      "bubble"
+    ],
+    "duration": 0.24,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-lock",
+    "name": "Lock Snap",
+    "label": "Interface / lock • snap",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "lock",
+      "snap",
+      "mechanical"
+    ],
+    "duration": 0.16,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-ui-notify",
+    "name": "Notification Pulse",
+    "label": "Interface / notification • pulse",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Interface",
+    "tags": [
+      "interface",
+      "notification",
+      "pulse",
+      "alert"
+    ],
+    "duration": 0.37,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-data",
+    "name": "Data Skip",
+    "label": "Glitches / data • skip",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "data",
+      "skip",
+      "digital"
+    ],
+    "duration": 0.27,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-static",
+    "name": "Static Burst",
+    "label": "Glitches / static • noise",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "static",
+      "noise",
+      "distortion"
+    ],
+    "duration": 0.34,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-scan",
+    "name": "Corrupted Scan",
+    "label": "Glitches / scan • computer",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "scan",
+      "computer",
+      "error"
+    ],
+    "duration": 0.64,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-scrub",
+    "name": "Media Scrub",
+    "label": "Glitches / scrub • digital",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "scrub",
+      "digital",
+      "transition"
+    ],
+    "duration": 0.42,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-pixel",
+    "name": "Pixel Break",
+    "label": "Glitches / pixel • break",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "pixel",
+      "break",
+      "tiny"
+    ],
+    "duration": 0.19,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-signal",
+    "name": "Broken Signal",
+    "label": "Glitches / signal • interference",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "signal",
+      "interference",
+      "long"
+    ],
+    "duration": 0.83,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-freeze",
+    "name": "Frame Freeze",
+    "label": "Glitches / freeze • frame",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "freeze",
+      "frame",
+      "freeze"
+    ],
+    "duration": 0.47,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-stutter",
+    "name": "Buffer Stutter",
+    "label": "Glitches / stutter • buffer",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "stutter",
+      "buffer",
+      "error"
+    ],
+    "duration": 0.55,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-fault",
+    "name": "System Fault",
+    "label": "Glitches / fault • system",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "fault",
+      "system",
+      "buzz"
+    ],
+    "duration": 0.71,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-glitch-zap",
+    "name": "Electric Zap",
+    "label": "Glitches / zap • electric",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Glitches",
+    "tags": [
+      "glitches",
+      "zap",
+      "electric",
+      "arc"
+    ],
+    "duration": 0.15,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-paper",
+    "name": "Paper Rustle",
+    "label": "Textures / paper • foley",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "paper",
+      "foley",
+      "page"
+    ],
+    "duration": 0.53,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-gravel",
+    "name": "Gravel Scatter",
+    "label": "Textures / gravel • debris",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "gravel",
+      "debris",
+      "rough"
+    ],
+    "duration": 0.65,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-sand",
+    "name": "Sand Pour",
+    "label": "Textures / sand • pour",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "sand",
+      "pour",
+      "gentle"
+    ],
+    "duration": 1.03,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-cloth",
+    "name": "Cloth Brush",
+    "label": "Textures / cloth • soft",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "cloth",
+      "soft",
+      "brush"
+    ],
+    "duration": 0.44,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-spray",
+    "name": "Fine Spray",
+    "label": "Textures / spray • mist",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "spray",
+      "mist",
+      "fizz"
+    ],
+    "duration": 0.72,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-scratch",
+    "name": "Rough Scratch",
+    "label": "Textures / scratch • scrape",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "scratch",
+      "scrape",
+      "foley"
+    ],
+    "duration": 0.33,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-foil",
+    "name": "Foil Crumple",
+    "label": "Textures / foil • crumple",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "foil",
+      "crumple",
+      "metal"
+    ],
+    "duration": 0.48,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-grain",
+    "name": "Granular Dust",
+    "label": "Textures / grain • dust",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "grain",
+      "dust",
+      "particles"
+    ],
+    "duration": 0.83,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-brush",
+    "name": "Dry Brush",
+    "label": "Textures / brush • friction",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "brush",
+      "friction",
+      "swipe"
+    ],
+    "duration": 0.4,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-texture-splash",
+    "name": "Tiny Splash",
+    "label": "Textures / splash • liquid",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Textures",
+    "tags": [
+      "textures",
+      "splash",
+      "liquid",
+      "water"
+    ],
+    "duration": 0.29,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-boing",
+    "name": "Rubber Boing",
+    "label": "Comic / rubber • stretch",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "rubber",
+      "stretch",
+      "boing"
+    ],
+    "duration": 0.56,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-squeak",
+    "name": "Tiny Squeak",
+    "label": "Comic / squeak • tiny",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "squeak",
+      "tiny",
+      "surprise"
+    ],
+    "duration": 0.3,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-pop",
+    "name": "Cartoon Bubble Pop",
+    "label": "Comic / pop • bubble",
+    "level": 23,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "pop",
+      "bubble",
+      "funny"
+    ],
+    "duration": 0.18,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-blip",
+    "name": "Double-Take Blip",
+    "label": "Comic / double take • reaction",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "double take",
+      "reaction",
+      "comic"
+    ],
+    "duration": 0.41,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-jelly",
+    "name": "Jelly Wobble",
+    "label": "Comic / wobble • jelly",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "wobble",
+      "jelly",
+      "bouncy"
+    ],
+    "duration": 0.88,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-spring",
+    "name": "Spring Release",
+    "label": "Comic / spring • release",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "spring",
+      "release",
+      "bounce"
+    ],
+    "duration": 0.51,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-curl",
+    "name": "Whimsical Curl",
+    "label": "Comic / curl • curious",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "curl",
+      "curious",
+      "surprise"
+    ],
+    "duration": 0.47,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-squash",
+    "name": "Rubber Squash",
+    "label": "Comic / squash • rubber",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "squash",
+      "rubber",
+      "fall"
+    ],
+    "duration": 0.32,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-gulp",
+    "name": "Character Gulp",
+    "label": "Comic / gulp • reaction",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "gulp",
+      "reaction",
+      "liquid"
+    ],
+    "duration": 0.37,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-comic-burp",
+    "name": "Puff Bounce",
+    "label": "Comic / puff • bounce",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Comic",
+    "tags": [
+      "comic",
+      "puff",
+      "bounce",
+      "funny"
+    ],
+    "duration": 0.38,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-latch",
+    "name": "Latch Click",
+    "label": "Mechanical / latch • metal",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "latch",
+      "metal",
+      "tool"
+    ],
+    "duration": 0.16,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-clock",
+    "name": "Clock Tick",
+    "label": "Mechanical / clock • tick",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "clock",
+      "tick",
+      "time"
+    ],
+    "duration": 0.16,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-gear",
+    "name": "Gear Turn",
+    "label": "Mechanical / gear • turn",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "gear",
+      "turn",
+      "machine"
+    ],
+    "duration": 0.65,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-ratchet",
+    "name": "Ratchet Pull",
+    "label": "Mechanical / ratchet • hand",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "ratchet",
+      "hand",
+      "machine"
+    ],
+    "duration": 0.46,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-shift",
+    "name": "Gear Shift",
+    "label": "Mechanical / shift • motion",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "shift",
+      "motion",
+      "lever"
+    ],
+    "duration": 0.31,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-motor",
+    "name": "Motor Spin",
+    "label": "Mechanical / motor • spin",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "motor",
+      "spin",
+      "machine"
+    ],
+    "duration": 0.92,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-printer",
+    "name": "Printer Sweep",
+    "label": "Mechanical / printer • scan",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "printer",
+      "scan",
+      "office"
+    ],
+    "duration": 0.68,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-hinge",
+    "name": "Hinge Creak",
+    "label": "Mechanical / hinge • creak",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "hinge",
+      "creak",
+      "door"
+    ],
+    "duration": 0.72,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-reel",
+    "name": "Reel Wind",
+    "label": "Mechanical / reel • wind",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "reel",
+      "wind",
+      "camera"
+    ],
+    "duration": 0.84,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-mechanical-release",
+    "name": "Magnetic Release",
+    "label": "Mechanical / magnet • release",
+    "level": 22,
+    "words": "",
+    "viral": false,
+    "category": "Mechanical",
+    "tags": [
+      "mechanical",
+      "magnet",
+      "release",
+      "snap"
+    ],
+    "duration": 0.38,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-glass",
+    "name": "Glass Ping",
+    "label": "Accents / glass • ping",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "glass",
+      "ping",
+      "attention"
+    ],
+    "duration": 0.53,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-spark",
+    "name": "Spark Snap",
+    "label": "Accents / spark • snap",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "spark",
+      "snap",
+      "electric"
+    ],
+    "duration": 0.19,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-metal",
+    "name": "Metal Glint",
+    "label": "Accents / metal • glint",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "metal",
+      "glint",
+      "shine"
+    ],
+    "duration": 0.62,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-bright",
+    "name": "Bright Flick",
+    "label": "Accents / flick • highlight",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "flick",
+      "highlight",
+      "bright"
+    ],
+    "duration": 0.26,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-coin",
+    "name": "Coin Flick",
+    "label": "Accents / coin • metal",
+    "level": 20,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "coin",
+      "metal",
+      "money"
+    ],
+    "duration": 0.35,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-dust",
+    "name": "Shimmer Dust",
+    "label": "Accents / shimmer • particle",
+    "level": 17,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "shimmer",
+      "particle",
+      "soft"
+    ],
+    "duration": 0.74,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-soft",
+    "name": "Soft Pulse Accent",
+    "label": "Accents / soft • pulse",
+    "level": 19,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "soft",
+      "pulse",
+      "point"
+    ],
+    "duration": 0.42,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-flash",
+    "name": "Flash Exposure",
+    "label": "Accents / flash • camera",
+    "level": 21,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "flash",
+      "camera",
+      "reveal"
+    ],
+    "duration": 0.34,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-drop",
+    "name": "Glass Droplet",
+    "label": "Accents / droplet • water",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "droplet",
+      "water",
+      "delicate"
+    ],
+    "duration": 0.44,
+    "source": "Original procedural synthesis"
+  },
+  {
+    "id": "crfx-accent-snap",
+    "name": "Tiny Bright Snap",
+    "label": "Accents / tiny • snap",
+    "level": 18,
+    "words": "",
+    "viral": false,
+    "category": "Accents",
+    "tags": [
+      "accents",
+      "tiny",
+      "snap",
+      "transition"
+    ],
+    "duration": 0.12,
+    "source": "Original procedural synthesis"
   }
 ]

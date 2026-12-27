@@ -14,8 +14,12 @@ const bank=[
 ['coin','Cash ring','Money',16,'money,cost,price,profit,spending'],
 ['paper','Page shuffle','Document pile',32,'everything,papers,notes,documents'],
 ['spring','Boing','Surprise',23,'wow,crazy,funny,surprise'],
-['swipe','Whoosh','Transition',24,'then,next,finally']
-].map(([id,name,label,level,words],i)=>({id,name,label,level,words,viral:i<8}));
+['swipe','Whoosh','Transition',24,'then,next,finally'],
+['airrise','Air rise','Reveal / build-up',19,'reveal,imagine,discover'],
+['deepimpact','Deep impact','Emphasis',27,'power,impact,breakthrough'],
+['softtap','Soft tap','Minimal UI / title',16,'create,design,brand'],
+['datapulse','Data pulse','Tech / interface',18,'digital,software,code']
+].map(([id,name,label,level,words],i)=>({id,name,label,level,words,viral:i<8})).concat(require('./sfx-packs.cjs').bank);
 function schedule(words,cards,cues,len,options={}){
  const out=[],used=new Map(),rows=bank.map(x=>{
  const val=options.settings?.[x.id]||{};

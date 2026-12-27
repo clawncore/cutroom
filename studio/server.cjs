@@ -5,9 +5,10 @@ const soundmap=require('./soundmap.cjs');
 const fs=require('fs'),path=require('path'),http=require('http'),{spawn}=require('child_process'),{randomUUID}=require('crypto'),{pipeline}=require('stream/promises');
 process.chdir(__dirname);
 const art=require('./visuals.cjs');
-const ff=path.resolve('../node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe'),cli=path.resolve('../node_modules/@remotion/cli/remotion-cli.js');
-fs.mkdirSync('jobs',{recursive:true});
-const jobs=new Map(),port=process.env.CUTROOM_DESKTOP==='1'?14319:4319;
+const ff=require('./ffmpeg.cjs'),cli=path.resolve('../node_modules/@remotion/cli/remotion-cli.js');
+const jobRoot=process.env.CUTROOM_JOB_ROOT||'jobs';fs.mkdirSync(jobRoot,{recursive:true});
+const port=Number(process.env.CUTROOM_PORT)||(process.env.CUTROOM_DESKTOP==='1'?14319:4319),jobs=new Map();
+const Batch=require('./batch.cjs'),batchStore=Batch.store(path.join(jobRoot,'batch-state.json')),Audio=require('./audio.cjs');let referenceBusy=false;const posterPromises=new Map();
 const save=(file,data)=>fs.writeFileSync(file,JSON.stringify(data,null,2));
 const read=file=>JSON.parse(fs.readFileSync(file));
 const run=(cmd,args,progress)=>new Promise((ok,no)=>{
@@ -79,11 +80,11 @@ async function render(j,o){
  const badges=o.graphics&&o.theme!=='Classic'?art.cues(words,len,o.rules):[];
  const symbols=[...stories,...badges.filter(b=>!stories.some(x=>b.end>x.at-.15&&b.at<x.end+.12))].sort((a,b)=>a.at-b.at);
  const classic=!stories.length&&o.graphics&&o.theme==='Classic';
- const props={protect,dynamic,graphics:classic,...motion,frames,words,cards:classic?c.cards:[],captions:o.captions,fit:o.fit,style:o.style,accent:o.style==='Noir'?'#caff60':'#2752b0'};
+ const props={protect,dynamic,graphics:classic,...motion,frames,words,cards:classic?c.cards:[],captions:o.captions,fit:o.fit,style:o.style,filter:o.filter,assetLayout:o.assetLayout,accent:o.style==='Noir'?'#caff60':'#2752b0'};
  if(o.style==='Director')for(const id of new Set(words.map(w=>w.kind)))if(id.startsWith('lib-'))fs.copyFileSync('library/'+id+'.mp4',dir+'/media/'+id+'.mp4');
  save(dir+'/props.json',props);
  const source=['-ss',String(c.start),'-t',String(rawLength),'-i',d+'/source.mp4'];
- if(j.audio)source.push('-af',acut);
+ if(j.audio)source.push('-af',acut+','+Audio.filter(o.audio,len));
  await video(...source,'-vf','fps=25'+vcut+',scale=-2:min(ih\\,'+(o.hd?1920:960)+')','-c:v','libx264','-preset','ultrafast','-crf','16','-pix_fmt','yuv420p','-c:a','aac',dir+'/media/clip.mp4');
  if(quick){
  j.status=label+'Composing hook and captions';
@@ -126,8 +127,8 @@ async function render(j,o){
  }
  fs.rmSync(dir+'/media/clip.mp4');fs.rmSync(dir+'/silent.mp4')
 }
-for(const id of fs.readdirSync('jobs')){
- const dir='jobs/'+id;if(fs.existsSync(dir+'/state.json')){let j=read(dir+'/state.json');if(j.busy){j.busy=false;j.status='Interrupted'}jobs.set(id,j)}
+for(const id of fs.readdirSync(jobRoot)){
+ const dir=path.join(jobRoot,id);if(fs.existsSync(dir+'/state.json')){let j=read(dir+'/state.json');if(j.busy){j.busy=false;j.status='Interrupted'}jobs.set(id,j)}
  else if(id==='demo'){let j={dir,id,name:'premium-intro.mp4',outputs:[]};jobs.set(id,j);enqueue(j,()=>analyze(j))}
 }
 function sendFile(req,res,file,type){
@@ -158,6 +159,36 @@ module.exports={render,analyze};if(require.main===module)http.createServer(async
  let body='';for await(const chunk of req){body+=chunk;if(body.length>4096)throw Error('Search request too large')}
  return json(await require('./pexels.cjs').run({...JSON.parse(body),provider:route},video))
  }
+ if(route==='reference'){
+ if(req.method!=='POST')return res.writeHead(405).end();
+ if(referenceBusy)throw Error('Another reference is being analyzed.');
+ const max=250*1024*1024;
+ if(Number(req.headers['content-length'])>max)throw Error('Choose a reference video up to 250 MB.');
+ referenceBusy=true;
+ let dir,file;
+ try{
+ dir=fs.mkdtempSync(path.join(require('os').tmpdir(),'cutroom-reference-'));file=path.join(dir,'source.mp4');
+ let size=0;const limit=new (require('stream').Transform)({transform(chunk,_,done){size+=chunk.length;if(size>max)return done(Error('Reference exceeds 250 MB'));done(null,chunk);}});
+ await pipeline(req,limit,fs.createWriteStream(file));
+ const result=await require('./reference.cjs').analyzeReference(file,{ffmpegPath:ff,maxSeconds:120});return json(result);
+ }finally{if(file&&fs.existsSync(file))fs.unlinkSync(file);if(dir&&fs.existsSync(dir))fs.rmdirSync(dir);referenceBusy=false;}
+ }
+ if(route==='batch'){
+ if(req.method==='GET')return json(batchStore.all().map(b=>({...b,rows:b.rows.map(r=>({...r,detail:r.status==='running'?jobs.get(r.id)?.status:'',outputs:['running','interrupted'].includes(r.status)?(jobs.get(r.id)?.outputs||[]).slice(0,Math.max(0,(jobs.get(r.id)?.outputs.length||0)-r.before)):r.outputs}))})));
+ if(req.method!=='POST')return res.writeHead(405).end();
+ let data='';for await(const chunk of req){data+=chunk;if(data.length>32000)throw Error('Batch request too large');}
+ const settings=Batch.validate(JSON.parse(data),jobs),batch=batchStore.create(settings,jobs);
+ for(const row of batch.rows){const target=jobs.get(row.id);
+ enqueue(target,async()=>{batchStore.update(row,{status:'running'});
+ try{
+ if(target.audio&&!target.words?.length){target.status='Transcribing source once';await subtitles.transcribe(target,run,video);}
+ await render(target,Batch.options(target,settings));
+ batchStore.update(row,{status:'complete',outputs:target.outputs.slice(0,target.outputs.length-row.before)});
+ }catch(e){batchStore.update(row,{status:'failed',error:e.message,outputs:target.outputs.slice(0,target.outputs.length-row.before)});throw e;}
+ });
+ }
+ return json({id:batch.id});
+ }
  if(route==='library'){
  if(req.method==='POST')return json(await library.add(req,video));
  return json(library.items())
@@ -166,9 +197,15 @@ module.exports={render,analyze};if(require.main===module)http.createServer(async
  const item=library.items().find(x=>x.id===id);
  if(item)return item.sound?sendFile(req,res,'assets/'+id+'.wav','audio/wav'):sendFile(req,res,'library/'+id+'.mp4','video/mp4')
  }
+ if((route==='demo'||route==='demo-poster')&&['podcast','research','lifestyle'].includes(id)){const video=route==='demo';return sendFile(req,res,'assets/demos/'+id+(video?'.mp4':'.jpg'),video?'video/mp4':'image/jpeg');}
  if(!route||route==='director')return sendFile(req,res,'director.html','text/html; charset=utf-8');
  if(route==='motion')return sendFile(req,res,'director.js','application/javascript');
  if(route==='desktop-status')return json({busy:[...jobs.values()].some(j=>j.busy)});
+ if(route==='poster'&&j){
+ const file=j.dir+'/poster.jpg';
+ if(!fs.existsSync(file)){if(!posterPromises.has(j.id))posterPromises.set(j.id,video('-ss',String(Math.min(.5,j.duration||0)),'-i',j.dir+'/source.mp4','-frames:v','1','-vf','scale=320:-2','-q:v','5',file).finally(()=>posterPromises.delete(j.id)));await posterPromises.get(j.id);}
+ return sendFile(req,res,file,'image/jpeg');
+ }
  if(route==='wave'&&j)return json(await waveform(j));
  if(route==='stories'||route==='timeline')return sendFile(req,res,route+'.js','application/javascript');
  if(route==='visuals')return json({icons:art.icons,rules:art.rules});
@@ -177,14 +214,26 @@ module.exports={render,analyze};if(require.main===module)http.createServer(async
  if(route==='bank')return json(soundmap.bank);
  if(route==='sound'&&soundmap.bank.some(x=>x.id===id))return sendFile(req,res,'assets/'+id+'.wav','audio/wav');
  if(route==='classic')return sendFile(req,res,'index.html','text/html; charset=utf-8');
- if(route==='list')return json([...jobs.values()].map(({id,name})=>({id,name})));
+ if(route==='audio-presets')return json(Audio.presets.map(({id,name})=>({id,name})));
+ if(route==='audio-preview'&&j&&req.method==='POST'){
+ if(!j.audio)throw Error('This source has no audio.');
+ let body='';for await(const b of req){body+=b;if(body.length>2048)throw Error('Audio preview request too large');}const o=JSON.parse(body),start=Math.min(Math.max(0,Number(o.start)||0),Math.max(0,j.duration-.5)),length=Math.min(6,j.duration-start);
+ const p=spawn(ff,['-hide_banner','-loglevel','error','-ss',String(start),'-i',j.dir+'/source.mp4','-t',String(length),'-vn','-af',Audio.filter(o.audio,length),'-ac','1','-ar','48000','-f','wav','pipe:1'],{windowsHide:true});res.setHeader('Content-Type','audio/wav');p.stdout.pipe(res);p.on('error',()=>res.destroy());res.on('close',()=>{if(p.exitCode===null)p.kill()});return;
+ }
+ if(route==='projects'){
+ if(req.method==='GET')return json([...jobs.values()].map(({id,name,busy,archived,duration})=>({id,name,busy,archived:!!archived,duration})));
+ if(req.method!=='POST')return res.writeHead(405).end();
+ let body='';for await(const b of req){body+=b;if(body.length>16000)throw Error('Project selection too large');}const o=JSON.parse(body);if(!Array.isArray(o.ids)||o.ids.length>100||typeof o.archived!=='boolean')throw Error('Select projects to archive or restore.');const rows=o.ids.map(id=>jobs.get(id));if(rows.some(j=>!j||j.busy))throw Error('Wait for active exports before moving a project.');
+ for(const j of rows){j.archived=o.archived;save(j.dir+'/state.json',j);}return json(true);
+ }
+ if(route==='list')return json([...jobs.values()].filter(j=>!j.archived).map(({id,name})=>({id,name})));
  if(route==='job'&&j)return json({...j,lines:subtitles.groups(j.words||[])});
  if(route==='sub'&&j&&file&&j.outputs.some(x=>x.sidecar===file))return sendFile(req,res,j.dir+'/'+file,'application/x-subrip');
  if(route==='transcript'&&j){res.setHeader('Content-Type','text/plain; charset=utf-8');return res.end(subtitles.srt(j.words||[]))}
  if(route==='media'&&j&&(file==='source.mp4'||j.outputs.some(o=>o.file===file)))return sendFile(req,res,j.dir+'/'+file,'video/mp4');
  if(req.method!=='POST')return res.writeHead(404).end();
  if(route==='upload'){
- const id=randomUUID(),dir='jobs/'+id;fs.mkdirSync(dir);
+ const id=randomUUID(),dir=path.join(jobRoot,id);fs.mkdirSync(dir);
  await pipeline(req,fs.createWriteStream(dir+'/source.mp4'));
  let x={id,dir,name:decodeURIComponent(req.headers['x-name']),outputs:[]};jobs.set(id,x);enqueue(x,()=>analyze(x));return json({id})
  }
@@ -214,7 +263,7 @@ module.exports={render,analyze};if(require.main===module)http.createServer(async
  j.words.forEach((w,i)=>w.text=o.text[i]);
  let sourceWords=o.manual?.trim()?pace.manual(o.manual,j.duration):j.words;
  if(o.style==='Director'){
- const D=require('./director.js'),scenes=D.plan(sourceWords);
+ const D=require('./director.js'),scenes=D.scenesFor(sourceWords,j.duration);
  const template=D.styles[o.template]?.id??0;
  if(!scenes.length||o.scenes?.length!==scenes.length)throw Error('Refresh the scene list first');
  const assets=library.items();
@@ -222,7 +271,8 @@ module.exports={render,analyze};if(require.main===module)http.createServer(async
  const graphics=new Set([...D.kinds,...assets.filter(x=>!x.sound).map(x=>x.id)]);
  sourceWords=scenes.flatMap((s,i)=>{
  const kind=o.scenes[i];const fx=o.effects?.[i]??'auto';if(!fxIds.has(fx))throw Error('Invalid effect');if(!graphics.has(kind))throw Error('Invalid scene');
- return s.words.map(w=>({...w,scene:i,kind,fx,template}))
+ const captionStyle=D.captionStyles.some(x=>x.id===o.captionStyle)?o.captionStyle:"template",captionPosition=["top","center","bottom"].includes(o.captionPosition)?o.captionPosition:"bottom";
+ return s.words.map(w=>({...w,scene:i,kind,fx,template,captionStyle,captionPosition}))
  });
  }
  if(o.captions&&!sourceWords.length)throw Error('Generate English captions, paste your script or import SRT.');

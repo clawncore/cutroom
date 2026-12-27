@@ -14,9 +14,13 @@ const effects={
  spring:t=>Math.sin(tau*(200*t+3*Math.sin(48*t)*Math.exp(-8*t)))*Math.exp(-10*t),
  coin:t=>(Math.sin(tau*1410*t)+.45*Math.sin(tau*2655*t))*Math.exp(-10*t),
  click:t=>noise()*Math.exp(-155*t)+.4*Math.sin(tau*480*t)*Math.exp(-85*t),
- buzz:t=>Math.tanh(4*Math.sin(tau*(134*t-75*t*t)))*Math.exp(-10*t)
+ buzz:t=>Math.tanh(4*Math.sin(tau*(134*t-75*t*t)))*Math.exp(-10*t),
+ airrise:t=>(last=.62*last+.38*noise())*Math.sin(Math.PI*Math.min(1,t/.6))**2*(.25+t),
+ deepimpact:t=>(.85*Math.sin(tau*(46*t+1.3*(1-Math.exp(-65*t))))+.16*noise()*Math.exp(-45*t))*Math.exp(-15*t),
+ softtap:t=>(.2*noise()+.42*Math.sin(tau*760*t))*Math.exp(-65*t),
+ datapulse:t=>(.42*Math.sin(tau*(560*t+850*t*t))+.11*noise())*Math.exp(-15*t)*(1+.22*Math.sin(tau*25*t))
 };
-if(require.main===module)for(let [key,fn] of Object.entries(effects))wav('assets/'+key+'.wav',rate*.6,t=>fn(t)*Math.min(1,t*800)*Math.min(1,(.6-t)*100));
+if(require.main===module)for(let [key,fn] of Object.entries(effects)){if(process.argv.length>2&&!process.argv.slice(2).includes(key))continue;seed=7;last=0;wav('assets/'+key+'.wav',rate*.6,t=>fn(t)*Math.min(1,t*800)*Math.min(1,(.6-t)*100));}
 exports.track=(file,seconds,events)=>{
  const arr=new Float32Array(Math.ceil(rate*seconds));
  for(let [at,name,vol] of events){const b=fs.readFileSync('assets/'+name+'.wav');for(let i=0,p=Math.max(0,Math.round(at*rate));i<(b.length-44)/2&&i+p<arr.length;i++)arr[p+i]+=b.readInt16LE(44+i*2)/32768*vol}
